@@ -31,16 +31,20 @@ relevant specialist plus the automatic minimum.
 1. Inspect the project, current screenshots, controls, runtime, and constraints.
 2. For broad gameplay work, define the player promise, primary verb, objective,
    pressure, reward, fail/retry path, and first level or encounter.
-3. Build or repair the playable loop before deep visual polish.
-4. If generated assets are needed, follow `../../references/mint-mcp-assets.md`.
+3. If generated assets are needed, resolve one Mint Project for the local
+   codebase through `../../references/mint-project-workspaces.md`. Infer its
+   name from the game brief when no association or explicit destination exists.
+4. Build or repair the playable loop before deep visual polish.
+5. Follow `../../references/mint-mcp-assets.md` when generated assets are
+   needed.
    Mint MCP is the only generated-asset pipeline. Complete finalization,
    artifact retrieval, durable `mint-assets.json` registration through
    `../../references/asset-pipeline.md`, project integration, and minimum
    verification.
-5. Upgrade every weak visible surface: hero, threats, rewards, world, materials,
+6. Upgrade every weak visible surface: hero, threats, rewards, world, materials,
    lighting, VFX, and UI. Do not hide missing craft with bloom, fog, or glow.
-6. Reproduce and measure bugs or performance problems before optimizing.
-7. Run the automatic minimum, then offer scoped desktop QA. Run player-facing,
+7. Reproduce and measure bugs or performance problems before optimizing.
+8. Run the automatic minimum, then offer scoped desktop QA. Run player-facing,
    release, or mobile checks only after the corresponding approval.
 
 Use procedural geometry for blockout, collision, repeated support props, debug
@@ -69,7 +73,7 @@ Broad work automatically requires:
 - Focused non-browser tests for changed gameplay logic when available.
 - Referenced project-local assets and changed imports resolve.
 - `mint-assets.json` records every integrated Mint artifact or remote world
-  runtime under a stable logical key.
+  runtime under a stable logical key and records the validated Mint Project.
 - An explicit statement that extended browser QA was not run unless approved.
 
 After the user approves the relevant QA scope, broad work also requires:

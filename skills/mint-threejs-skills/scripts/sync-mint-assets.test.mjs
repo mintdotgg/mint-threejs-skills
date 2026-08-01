@@ -84,6 +84,19 @@ assert.throws(() => inspectGlbExtensions(Buffer.from("not a GLB")), /glTF binary
 const projectDir = await mkdtemp(path.join(os.tmpdir(), "mint-assets-sync-"));
 
 try {
+  const registryPath = path.join(projectDir, "mint-assets.json");
+  await writeFile(
+    registryPath,
+    `${JSON.stringify({
+      registryVersion: 1,
+      mintProject: {
+        projectId: "project_1",
+        name: "Moon Garden Viewer",
+      },
+      assetRoot: "public/assets/mint",
+      assets: {},
+    }, null, 2)}\n`,
+  );
   const imageManifest = {
     manifestVersion: 1,
     source: { kind: "asset", assetType: "image", id: "image_1" },
@@ -123,11 +136,14 @@ try {
   };
 
   await syncMintAssets({ projectDir, manifestPath: imageManifestPath, key: "hero-portrait", fetchImpl });
-  const registryPath = path.join(projectDir, "mint-assets.json");
   const firstRegistryText = await readFile(registryPath, "utf8");
   const firstRegistry = JSON.parse(firstRegistryText);
   const image = firstRegistry.assets["hero-portrait"];
   assert.equal(firstRegistry.registryVersion, 1);
+  assert.deepEqual(firstRegistry.mintProject, {
+    projectId: "project_1",
+    name: "Moon Garden Viewer",
+  });
   assert.equal(firstRegistry.assetRoot, "public/assets/mint");
   assert.deepEqual(image.transform, {
     position: [0, 0, 0],
@@ -373,6 +389,17 @@ try {
     assetType: "model",
     assetId: "legacy_model_1",
   });
+  migratedRegistry.mintProject.projectId = "";
+  await writeFile(registryPath, `${JSON.stringify(migratedRegistry, null, 2)}\n`);
+  await assert.rejects(
+    () => syncMintAssets({
+      projectDir,
+      manifestPath: imageManifestPath,
+      key: "hero-portrait",
+      fetchImpl,
+    }),
+    /registry\.mintProject\.projectId is required/,
+  );
 } finally {
   await rm(projectDir, { recursive: true, force: true });
 }

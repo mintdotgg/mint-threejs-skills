@@ -24,8 +24,10 @@ generalized for 3D apps while retaining deep game workflows.
   specialists.
 
 Both routes share visual systems, interaction, debugging, QA, and
-`references/mint-mcp-assets.md`. Projects that use Mint assets also use the
-durable registry in `references/asset-pipeline.md`.
+`references/mint-mcp-assets.md`. Before the first Mint MCP write for a codebase,
+read `references/mint-project-workspaces.md` to resolve one Mint Project for the
+work. Projects that use Mint assets also use the durable registry in
+`references/asset-pipeline.md`.
 
 Existing app or game context wins over asset delivery. Generate and integrate a
 requested asset into that project instead of scaffolding a separate viewer.
@@ -38,6 +40,10 @@ requested asset into that project instead of scaffolding a separate viewer.
   Three.js-based stack when the project or user chooses it.
 - Mint MCP is the only generated-asset production pipeline. Keep MCP calls out
   of browser runtime code.
+- Distinguish the local code project (the folder or repository being edited)
+  from its Mint Project (the remote workspace that owns Mint chats and assets).
+  Resolve or create the Mint Project once, persist it in `mint-assets.json`, and
+  reuse it for every independent generation started for that codebase.
 - For every project that imports Mint files or remote world configuration,
   maintain a project-root `mint-assets.json` through
   `scripts/sync-mint-assets.mjs`. Reuse stable logical keys and preserve the

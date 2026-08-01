@@ -33,17 +33,20 @@ spatially complex work, read `../../references/spatial-contracts.md`.
 2. Define the app brief: user goal, primary 3D subject, essential interactions,
    camera/control model, state or data flow, loading/error behavior, outputs,
    and performance budget.
-3. Establish one owner for renderer, scene, camera, animation frame, resize,
+3. If the work needs Mint assets, resolve one Mint Project for the local
+   codebase through `../../references/mint-project-workspaces.md`. Infer its
+   name from the app brief when no association or explicit destination exists.
+4. Establish one owner for renderer, scene, camera, animation frame, resize,
    asset lifecycle, and disposal.
-4. Use Mint MCP through `../../references/mint-mcp-assets.md` when production
+5. Use Mint MCP through `../../references/mint-mcp-assets.md` when production
    assets are needed. Register ordinary artifacts and remote world runtime
    configuration in the project-root `mint-assets.json` through
    `../../references/asset-pipeline.md`; stream world RAD manifests through
    `../../references/mint-world-splats.md`.
-5. Implement the smallest complete user journey before secondary polish.
-6. Apply visual systems and interaction guidance appropriate to the archetype.
-7. Reproduce and measure defects or performance issues before optimizing.
-8. Follow `../../references/verification-policy.md`: run the automatic minimum,
+6. Implement the smallest complete user journey before secondary polish.
+7. Apply visual systems and interaction guidance appropriate to the archetype.
+8. Reproduce and measure defects or performance issues before optimizing.
+9. Follow `../../references/verification-policy.md`: run the automatic minimum,
    then offer a scoped desktop/browser QA pass. Treat mobile as a separate
    approval.
 
@@ -67,7 +70,7 @@ scene unless the user requested a broader application.
 - Focused non-browser tests for changed logic pass when available.
 - Referenced project-local assets and changed imports resolve.
 - `mint-assets.json` records every integrated Mint artifact or remote world
-  runtime under a stable logical key.
+  runtime under a stable logical key and records the validated Mint Project.
 - Report that extended browser QA was not run unless the user approved it.
 
 After the user approves the relevant QA scope:

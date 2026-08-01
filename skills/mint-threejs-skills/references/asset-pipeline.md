@@ -57,6 +57,10 @@ version.
 ```json
 {
   "registryVersion": 1,
+  "mintProject": {
+    "projectId": "p97...",
+    "name": "Mushroom Shop Game"
+  },
   "assetRoot": "public/assets/mint",
   "assets": {
     "hero": {
@@ -92,6 +96,12 @@ version.
   }
 }
 ```
+
+`mintProject.projectId` is the canonical association between the local
+codebase and the Mint Project that owns its generation chats and assets. Resolve
+and persist it through `mint-project-workspaces.md` before the first Mint write.
+The readable name is refreshed when `list_projects` reports a rename. The sync
+validates and preserves both fields; it never uses the name to infer identity.
 
 Persisted source records contain only `manifestVersion`, `kind`, `assetType`,
 and `assetId`. Mint MCP artifact-manifest responses may include `mintUrl` for
@@ -159,6 +169,9 @@ under that one transform and keep the collider invisible.
 
 - Existing project architecture wins. Configure `assetRoot` instead of moving
   an established asset layer.
+- Keep one validated `mintProject` association per local codebase. Do not swap
+  it based on a similar Project name or create a new Mint Project for each
+  asset.
 - Use one durable logical key per app-level asset responsibility. Do not use a
   transient prompt, provider job ID, or filename as the key.
 - Do not hand-edit generated artifact metadata. It is safe to edit the local

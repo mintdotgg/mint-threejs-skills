@@ -190,6 +190,16 @@ function persistedSourceRecord(value, label) {
   };
 }
 
+function persistedMintProject(value) {
+  if (value === undefined) return undefined;
+  const project = asRecord(value);
+  if (!project) throw new Error("registry.mintProject must be an object");
+  return {
+    projectId: requireString(project.projectId, "registry.mintProject.projectId"),
+    name: requireString(project.name, "registry.mintProject.name"),
+  };
+}
+
 function requireHttpUrl(value, label) {
   const raw = requireString(value, label);
   let url;
@@ -258,9 +268,11 @@ function normalizeRegistry(value) {
     throw new Error(`Unsupported mint-assets registryVersion: ${registry.registryVersion}`);
   }
   const assets = asRecord(registry.assets) ?? {};
+  const mintProject = persistedMintProject(registry.mintProject);
   return {
     ...registry,
     registryVersion: REGISTRY_VERSION,
+    ...(mintProject ? { mintProject } : {}),
     assetRoot:
       typeof registry.assetRoot === "string" && registry.assetRoot
         ? registry.assetRoot

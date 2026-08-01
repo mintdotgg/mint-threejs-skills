@@ -10,12 +10,15 @@ directly, install provider SDKs, or ask the user for provider API keys.
    materials, material packs, and audio that can be composed in Three.js. When
    the asset itself is the requested deliverable, read `asset-viewer.md` before
    scaffolding UI.
-2. Confirm the live Mint MCP capabilities. Do not invent tool names, schemas,
+2. Read `mint-project-workspaces.md`. Resolve or create one Mint Project for the
+   local codebase, persist it in `mint-assets.json`, and use that Project for
+   every chat and asset created for the work.
+3. Confirm the live Mint MCP capabilities. Do not invent tool names, schemas,
    lifecycle stages, or downloadable formats.
-3. Start generation in the default automatic mode. Use review mode only when
-   the user explicitly asks to inspect, compare, revise, select, or approve a
-   preview.
-4. Follow returned `nextSteps` until the asset reaches final status. Prefer the
+4. Start generation in the default automatic mode. Pass the resolved
+   `project_id` whenever `chat_id` is absent. Use review mode only when the user
+   explicitly asks to inspect, compare, revise, select, or approve a preview.
+5. Follow returned `nextSteps` until the asset reaches final status. Prefer the
    host's wait tool over an improvised polling loop.
    If a wait ends in failure, inspect `failureClass`, `failureCode`, safe
    `failureReason`, optional `moderationCategories`, `retryable`, and
@@ -25,7 +28,7 @@ directly, install provider SDKs, or ask the user for provider API keys.
    successor stays in the same Mint chat. A moderation failure requires a
    changed prompt. Resolve quota or invalid input before retrying. Asset packs
    keep their dedicated failed-item regeneration tool.
-5. For models, packs, materials, Images, animation, and audio, use the
+6. For models, packs, materials, Images, animation, and audio, use the
    manifest's stable `artifactId`, semantic `role`, `downloadUrl`,
    `suggestedPath`, and `loaderHint`; list artifacts first only when selecting
    one file. Preserve actual dimensions, aspect ratio, duration, and byte size
@@ -36,21 +39,21 @@ directly, install provider SDKs, or ask the user for provider API keys.
    When the manifest includes role `preview_image`, synchronize it and map its
    project-local path to the Asset Viewer `thumbnailUrl`. Never surface the raw
    preview URL in visible UI or agent prose.
-6. Generate a world only when the user explicitly requests a generated world
+7. Generate a world only when the user explicitly requests a generated world
    or environment. Then read `mint-world-splats.md` and wire both the RAD and
    invisible collider runtime URLs under one transform.
-7. Read `asset-pipeline.md`. Save the manifest temporarily and run
+8. Read `asset-pipeline.md`. Save the manifest temporarily and run
    `../scripts/sync-mint-assets.mjs` with a stable logical key to update the
    project-root `mint-assets.json`. This downloads ordinary files into the
    configured asset root and preserves world runtime URLs as remote records.
    Mint MCP calls belong to agent tooling, never browser runtime code.
-8. Before loading a GLB, read `gltf-runtime-compatibility.md`, inspect the
+9. Before loading a GLB, read `gltf-runtime-compatibility.md`, inspect the
    synchronized extension metadata, and use its shared Draco-capable loader for
    models, animation files, and colliders. Then load the asset visibly with the
    project's Three.js loaders or audio runtime. Run the automatic minimum from
    `verification-policy.md`, ask before browser QA, and treat mobile QA as a
    separate approval.
-9. Show the returned `chatUrl` as the Mint handoff link in the agent's final
+10. Show the returned `chatUrl` as the Mint handoff link in the agent's final
    response or developer documentation, not inside the generated application,
    unless the user explicitly requests an in-app link. Keep raw asset handles,
    storage details, provider identifiers, and internal URLs out of user-facing
