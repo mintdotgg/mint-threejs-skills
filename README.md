@@ -13,38 +13,31 @@ designed as a companion to [Mint MCP](https://mcp.mint.gg/)
 
 ## Get Started
 
-### 1. Install Mint Three.js Skills
+### 1. Install the skills and connect Mint MCP
 
-Choose your coding agent.
-
-#### Codex
-
-```bash
-npx skills add mintdotgg/mint-threejs-skills -a codex -g -y
-```
-
-#### Claude Code
+From your project root, run one command. It installs Mint Three.js Skills,
+adds Mint MCP for 3D asset generation, and sets up Codex, Claude Code, and
+Cursor together. Requires Node.js 22.20 or later.
 
 ```bash
-npx skills add mintdotgg/mint-threejs-skills -a claude-code -g -y
+npx https://github.com/mintdotgg/mint-agent-skills/releases/download/v0.2.0/mintgg-setup-0.2.0.tgz
 ```
 
-#### Cursor
+To set up one coding agent, add `--agent codex`, `--agent claude-code`, or
+`--agent cursor`.
 
-```bash
-npx skills add mintdotgg/mint-threejs-skills -a cursor -g -y
-```
-
-#### Other coding agents
+To install only the skills, for any coding agent:
 
 ```bash
 npx skills add mintdotgg/mint-threejs-skills
 ```
 
-### 2. Connect Mint MCP for 3D asset generation
+Then connect Mint MCP from [mcp.mint.gg](https://mcp.mint.gg/).
 
-Go to [mcp.mint.gg](https://mcp.mint.gg/) and follow the instructions to
-install Mint MCP in your coding agent.
+### 2. Sign in to Mint
+
+Open or restart your coding agent in the project and sign in to Mint. The
+installer prints the sign-in step for each agent.
 
 ### 3. Use Mint Three.js Skills And Mint MCP
 

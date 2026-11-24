@@ -32,6 +32,24 @@ work. Projects that use Mint assets also use the durable registry in
 Existing app or game context wins over asset delivery. Generate and integrate a
 requested asset into that project instead of scaffolding a separate viewer.
 
+## Connect Mint MCP
+
+Installing these skills does not connect Mint MCP. Mint tools can stay hidden
+until the user signs in, or until the host loads deferred tools, so search the
+host's tools before deciding Mint is missing. If no Mint tools such as
+`who_am_i` are configured, tell the user and offer to run Mint's project
+installer from the project root, with their approval:
+
+```bash
+npx https://github.com/mintdotgg/mint-agent-skills/releases/download/v0.2.0/mintgg-setup-0.2.0.tgz --agent <agent>
+```
+
+Use `codex`, `claude-code`, or `cursor` for `<agent>`. For other agents, send
+the user to https://mcp.mint.gg/ instead. If Mint is configured but not signed
+in, ask the user to sign in, for example `codex mcp login mint` or
+`claude mcp login mint`. Until Mint tools are available, report the blocker
+and do not substitute another generation pipeline.
+
 ## Invariants
 
 - Existing project architecture wins. For greenfield work, default to
