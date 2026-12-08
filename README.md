@@ -79,3 +79,10 @@ generalized beyond games and designed specifically for use with Mint MCP as its
 - [threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills)
 - [GameBlocks](https://github.com/xt4d/GameBlocks/tree/main)
 - [Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills)
+
+## Mint Browser 3D Tools & API
+
+- [Online 3D Modeler](https://mint.gg/online-3d-modeler) — generate and revise PBR GLB assets directly in your browser
+- [GLB Viewer & Optimizer](https://mint.gg/glb-viewer) — inspect glTF/GLB textures, Draco/Meshopt compression, and animations locally
+- [Text to 3D API](https://mint.gg/text-to-3d-api) & [Image to 3D API](https://mint.gg/image-to-3d-api) — programmatic GLB generation via REST
+- [Free Three.js CC0 3D Models](https://mint.gg/free-3d-models/for/three-js) — 8,500+ public-domain PBR GLB assets
