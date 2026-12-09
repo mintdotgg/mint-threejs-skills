@@ -7,7 +7,7 @@ designed as a companion to [Mint MCP](https://mcp.mint.gg/).
 For placeholder or prototype assets that need no generation, the
 [free CC0 model library](https://mint.gg/free-3d-models?ref=github-mint-threejs-skills)
 has GLB files with direct download URLs listed in
-[catalog.json](https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json). The same library also publishes 1,760+ CC0 [transparent 3D PNG cutouts](https://mint.gg/free-3d-models/png?ref=github-mint-threejs-skills) for UI icons and sprites, plus [free browser 3D tools](https://mint.gg/tools?ref=github-mint-threejs-skills) (GLB viewer, compressor, validator, and embed generator).
+[catalog.json](https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json). The same library also publishes 5,999+ CC0 [transparent 3D PNG cutouts](https://mint.gg/free-3d-models/png?ref=github-mint-threejs-skills) for UI icons and sprites, plus [free browser 3D tools](https://mint.gg/tools?ref=github-mint-threejs-skills) (GLB viewer, compressor, validator, and embed generator).
 
 <p>
   <a href="https://play.mint.gg/vanguard-protocol"><img src="https://play.mint.gg/experience-assets/vanguard-protocol/social-card.webp" alt="Vanguard Protocol animated character roster" width="24%"></a>
