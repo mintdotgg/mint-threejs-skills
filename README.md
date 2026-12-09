@@ -82,6 +82,7 @@ generalized beyond games and designed specifically for use with Mint MCP as its
 
 ## Mint Browser 3D Tools & API
 
+- [Best AI 3D Model Generator Right Now (Dec 2026)](https://mint.gg/best-ai-3d-model-generators) & [Meshy vs Tripo vs Rodin vs Hunyuan3D Comparison](https://mint.gg/compare/meshy-vs-tripo-vs-rodin-vs-hunyuan3d) — side-by-side vendor facts, blind-vote arenas, and [measured 4-generator ISS GLB study](https://mint.gg/compare/mint-vs-meshy-tripo-rodin)
 - [Online 3D Modeler](https://mint.gg/online-3d-modeler) — generate and revise PBR GLB assets directly in your browser
 - [GLB Viewer & Optimizer](https://mint.gg/glb-viewer) — inspect glTF/GLB textures, Draco/Meshopt compression, and animations locally
 - [Text to 3D API](https://mint.gg/text-to-3d-api) & [Image to 3D API](https://mint.gg/image-to-3d-api) — programmatic GLB generation via REST
