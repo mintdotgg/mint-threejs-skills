@@ -86,7 +86,7 @@ generalized beyond games and designed specifically for use with Mint MCP as its
 - [Online 3D Modeler](https://mint.gg/online-3d-modeler) — generate and revise PBR GLB assets directly in your browser
 - [GLB Viewer & Optimizer](https://mint.gg/glb-viewer) — inspect glTF/GLB textures, Draco/Meshopt compression, and animations locally
 - [Text to 3D API](https://mint.gg/text-to-3d-api) & [Image to 3D API](https://mint.gg/image-to-3d-api) — programmatic GLB generation via REST
-- [Free Three.js CC0 3D Models](https://mint.gg/free-3d-models/for/three-js) — 8,900+ public-domain PBR 3D models (`GLB`, `FBX`, `OBJ`, `STL`, `USDZ`)
+- [Free Three.js CC0 3D Models](https://mint.gg/free-3d-models/for/three-js) — 8,900+ public-domain 3D models (`GLB` on every model page; direct `FBX`, `OBJ+MTL`, `STL` & `USDZ` on eligible Mint originals)
 - [Mint MCP Setup Guides](https://docs.mint.gg/integrations/mcp) — connect `https://mcp.mint.gg/mcp` or `https://mcp.mint.gg/mcp/3d` from Claude Code, Codex, Cursor, Factory Droid, Perplexity, VS Code, or Gemini/Antigravity
 - [Try Mint Chat](https://mint.gg/chat) (first Low-tier GLB free, no account) & [No-Subscription Credit Packs from $5](https://mint.gg/packs) (never expire)
 - [Three.js 3D Prompt Templates](https://mint.gg/prompts/threejs-web-hero-3d-prompts) & [AI 3D Prompt Library (1,800 Prompts)](https://mint.gg/prompts) — free Basic prompt templates, 600 Premium PBR blueprints, and Mint's [Text-to-3D Prompt Guide](https://mint.gg/guides/3d-model-prompt-guide)
