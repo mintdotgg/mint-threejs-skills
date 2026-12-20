@@ -83,10 +83,10 @@ generalized beyond games and designed specifically for use with Mint MCP as its
 ## Mint Browser 3D Tools & API
 
 - [Best AI 3D Model Generator Right Now (Dec 2026)](https://mint.gg/best-ai-3d-model-generators) & [Meshy vs Tripo vs Rodin vs Hunyuan3D Comparison](https://mint.gg/compare/meshy-vs-tripo-vs-rodin-vs-hunyuan3d) — side-by-side vendor facts, blind-vote arenas, and [measured 4-generator ISS GLB study](https://mint.gg/compare/mint-vs-meshy-tripo-rodin)
-- [Online 3D Modeler](https://mint.gg/online-3d-modeler) — generate and revise PBR GLB assets directly in your browser
-- [GLB Viewer & Optimizer](https://mint.gg/glb-viewer) — inspect glTF/GLB textures, Draco/Meshopt compression, and animations locally
-- [Text to 3D API](https://mint.gg/text-to-3d-api) & [Image to 3D API](https://mint.gg/image-to-3d-api) — programmatic GLB generation via REST
-- [Free Three.js CC0 3D Models](https://mint.gg/free-3d-models/for/three-js) — 8,500+ public-domain 3D models (`GLB` on every model page; direct `FBX`, `OBJ+MTL`, `STL` & `USDZ` on eligible Mint originals)
-- [Mint MCP Setup Guides](https://docs.mint.gg/integrations/mcp) — connect `https://mcp.mint.gg/mcp` or `https://mcp.mint.gg/mcp/3d` from Claude Code, Codex, Cursor, Factory Droid, Perplexity, VS Code, or Gemini/Antigravity
-- [Try Mint Chat](https://mint.gg/chat) (start a first Low-tier GLB free; sign in free to download) & [No-Subscription Credit Packs from $5](https://mint.gg/packs) (never expire)
+- [Image to 3D](https://mint.gg/free-image-to-3d) & [Text to 3D](https://mint.gg/free-text-to-3d) — generate and revise PBR GLB assets directly in your browser (Mint account + paid Credits; Low builds use up to 2,000 Credits; Credit Packs from $5)
+- Free local browser tools (no upload, no account): [Online 3D Viewer](https://mint.gg/3d-viewer) & [GLB to FBX Converter](https://mint.gg/glb-to-fbx) — inspect meshes, textures, animations, and convert locally
+- [Text to 3D API](https://mint.gg/text-to-3d-api) & [Image to 3D API](https://mint.gg/image-to-3d-api) — programmatic GLB generation via REST (Mint account + paid Credits; Low builds use up to 2,000 Credits; Credit Packs from $5)
+- [Free Three.js CC0 3D Models](https://mint.gg/free-3d-models/for/three-js) — 8,500+ public-domain 3D models (`GLB` on every model page; direct `FBX`, `OBJ+MTL`, `STL` & `USDZ` on eligible Mint originals, no account)
+- [3D Model Generation MCP Server](https://mint.gg/3d-mcp-server) & [Mint MCP Setup Guides](https://docs.mint.gg/integrations/mcp) — connect `https://mcp.mint.gg/mcp` from Claude Code, Codex, Cursor, ChatGPT, VS Code, or Gemini/Antigravity (Mint account + paid Credits; Low builds use up to 2,000 Credits; Credit Packs from $5)
+- [Generate with Mint Chat](https://mint.gg/chat) (Mint account + paid Credits; Low builds use up to 2,000 Credits; Credit Packs from $5) & [No-Subscription Credit Packs from $5](https://mint.gg/packs) (never expire)
 - [Three.js 3D Prompt Templates](https://mint.gg/prompts/threejs-web-hero-3d-prompts) & [AI 3D Prompt Library (1,800 Prompts)](https://mint.gg/prompts) — free Basic prompt templates, 600 Premium PBR blueprints, and Mint's [Text-to-3D Prompt Guide](https://mint.gg/guides/3d-model-prompt-guide)
