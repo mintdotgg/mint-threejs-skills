@@ -1,6 +1,6 @@
 # Mint Three.js Skills
 
-[![Featured in Awesome AI Agents](https://img.shields.io/badge/Featured_in-Awesome_AI_Agents-2ea44f)](https://github.com/NipunaRanasinghe/awesome-ai-agents)
+[![Featured in Awesome AI Agents](https://img.shields.io/badge/Featured_in-Awesome_AI_Agents-2ea44f)](https://github.com/NipunaRanasinghe/awesome-ai-agents#-creative-agents)
 
 
 Mint Three.js Skills helps coding agents build 3D apps and games faster. It is
