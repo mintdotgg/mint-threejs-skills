@@ -16,6 +16,8 @@ has GLB files with direct download URLs listed in
   <a href="https://play.mint.gg/impossible-places"><img src="https://play.mint.gg/experience-assets/impossible-places/social-card.webp" alt="Impossible Places interactive Gaussian-splat travel magazine" width="24%"></a>
 </p>
 
+For a character that moves, take one of [five CC0 characters with a skeleton and 20 motions](https://github.com/mintdotgg/free-animated-3d-characters) and its third-person controller for three.js ([demo](https://mintdotgg.github.io/free-animated-3d-characters/)).
+
 ## Get Started
 
 ### 1. Install the skills and connect Mint MCP
