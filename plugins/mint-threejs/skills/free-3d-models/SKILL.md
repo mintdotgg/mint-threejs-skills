@@ -25,11 +25,10 @@ commercial work, no credit required. None of them is AI-generated. No account is
 ## Use
 
 - Download the file of `glbUrl` into the project and load it from there. Do not link to it from a published page: the project should not depend on somebody else's server.
-- Keep a list with `file`, `name`, `madeBy`, `license`, `page` and `url` (`models.json` in `starters/threejs-game/` of `mintdotgg/mint-threejs-skills`, whose `get-models.mjs` also downloads them).
+- Keep a `models.json` list recording `file`, `name`, `madeBy`, `license`, `page`, and `url` alongside the downloaded GLBs.
 - **Set the size.** `dimensionsMeters` is the file's own size (x, y, z). Many are scaled to 1.9 m on their longest side, a cookie as well as a barn. Factor = real size divided by file size.
 - **Set it on the floor.** The origin is often in the middle. Raise it by half its height, or by the lowest point of its bounding box.
-- **mint.gg blocked?** In Claude's chat and in Cowork commands usually reach GitHub, but not mint.gg. `git clone --depth 1 https://github.com/mintdotgg/free-low-poly-models` brings the 272
-  low-poly ones, as `glb/<slug>.glb`. For a realistic one give the user the link to its page.
+- **Direct downloads blocked in a sandbox?** Give the user the direct `glbUrl` and model page links so they can download and upload the GLB files they want.
 - Watch `triangles` and `glbBytes` when you repeat a model or build for phones. Use instancing for more than about five copies.
 
 three.js, without the kit:
@@ -45,8 +44,7 @@ Elsewhere:
 
 - **React Three Fiber:** `const { scene } = useGLTF("/models/barn.glb")`, then `<Clone object={scene} scale={...} />` from drei for several copies.
 - **Babylon.js:** `await BABYLON.ImportMeshAsync("models/barn.glb", scene)` with `@babylonjs/loaders`. It adds a root node that turns the z axis, so scale that one.
-- **Unity and Unreal cannot read WebP pictures inside a GLB**, and all realistic files and a third of the low-poly ones have them. Take low-poly ones from the GitHub copy above, which has PNG. Turn a
-  realistic one: `npx @gltf-transform/cli png in.glb out.glb --formats "*"`.
+- **Unity and Unreal cannot read WebP pictures inside a GLB**, and realistic models plus some low-poly ones use WebP textures. Convert textures to PNG first using glTF Transform (`@gltf-transform/cli`, see its official docs) or Blender.
 - **Unity:** the package `com.unity.cloud.gltfast`, then drop the file into Assets. Forward becomes +z.
 - **Godot 4:** drop the file into the project, right-click, "New Inherited Scene". Set "Root Scale" in the import tab.
 - **Unreal 5:** drag the file into the Content Browser (Interchange). Meters become centimeters by themselves.

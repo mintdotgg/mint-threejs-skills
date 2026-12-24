@@ -5,11 +5,9 @@ description: Builds, extends and repairs playable three.js browser games with re
 
 # Three.js game
 
-The starter `starters/threejs-game/` in `https://github.com/mintdotgg/mint-threejs-skills` is a complete small game, Sheep Rush, on a kit of small modules, tested on a computer and a phone. **Start from it, also when the game shall look
-quite different.** One command copies it, and then light, true sizes, controls, touch, sound, start, pause and end are done: the things at which most three.js games fail.
+`references/kit.md` beside this file contains a complete small starter game (Sheep Rush) built on a kit of small, tested modules (`stage.js`, `models.js`, `shapes.js`, `input.js`, `walker.js`, `car.js`, `cameras.js`, `feel.js`, `hud.js`, `single.mjs`, `check.mjs`). **Start from this kit, even when the game looks quite different**, so lighting, real-world sizes, controls, touch, sound, start, pause, and end states work cleanly on desktop and mobile.
 
-**Take real models for what the player looks at.** They save you the modelling, show more than shapes made in code, and look like one family. These stand ready, all low-poly and CC0 (the connector
-finds the rest, also realistic ones):
+**Use real CC0 3D models for what the player looks at.** They save modelling time and look cohesive. Use the `mint-free-models` connector (`search_free_3d_models`) to search over 700 human-made and museum-scanned CC0 models, inspect `previewImageUrl` or `show_free_3d_model`, and save the selected GLB files into `public/models/`. Examples of ready low-poly slugs:
 
 | Theme | Names, a selection |
 | --- | --- |
@@ -24,24 +22,11 @@ finds the rest, also realistic ones):
 | Town, food | street-traffic-light, wooden-signpost, hot-dog-stand, arcade-cabinet, burger-patty, taco, baguette, low-poly-hoodie-character, low-poly-businessman-character |
 | Trees | low-poly-game-oak-tree, low-poly-round-pine-tree, low-poly-game-pine-tree, low-poly-autumn-oak-tree, low-poly-tall-palm-tree, low-poly-savanna-acacia-tree |
 
-There is no sailing ship, no ordinary house or road, and there are no rocks, coins or clouds: `shapes.js` has houses and roads, the rest is a few simple meshes in the same colors.
+There is no sailing ship, ordinary house, road, rock, coin, or cloud: `shapes.js` builds houses and roads, and simple meshes in matching colors handle the rest.
 
-**In Claude's chat or in Cowork** all of this works, too. Go by the next section, not by writing a page of your own.
+## In the chat: building a single-file artifact
 
-## In the chat: the game as an artifact
-
-```bash
-git clone --depth 1 https://github.com/mintdotgg/mint-threejs-skills mint-kit && cp -r mint-kit/starters/threejs-game game
-git clone --depth 1 https://github.com/mintdotgg/free-low-poly-models low-poly   # 272 files, 33 MB
-cd game && npm install                          # then change models.json and src/
-npm run models -- --from ../low-poly            # mint.gg itself is usually blocked here, GitHub is not
-npm run single                                  # writes dist/single.html
-npm run check -- dist/single.html --press KeyW,KeyD
-```
-
-Publish `dist/single.html` as the artifact. It keeps the rules for artifacts: your code and the kit stand in it as readable text, three.js comes from cdn.jsdelivr.net in a fixed version, and the
-models are inside, because an artifact may not fetch files. The project has a build step, and its result is what you publish. For a change, edit `src/`, run `npm run single` again and publish the new
-file. Keep in `models.json` only what the game uses, 1 to 4 MB in all. Is even GitHub closed? Then say so and build with shapes.
+Create the Vite project from `references/kit.md`, place any downloaded or user-uploaded GLB files in `public/models/`, and use `single.mjs` (`npm run single`) to write `dist/single.html`. Publish `dist/single.html` as the artifact: your code and kit stay readable, Three.js loads from jsDelivr at the pinned version, and any bundled models are embedded inline so the artifact works without external fetches. Keep bundled models to roughly 1–4 MB total. If external model hosts cannot be reached in the chat sandbox and the user has not uploaded a GLB, tell the user and build cleanly with `shapes.js` and matching procedural meshes.
 
 ## Done means
 
@@ -54,13 +39,11 @@ file. Keep in `models.json` only what the game uses, 1 to 4 MB in all. Is even G
 
 1. **Decide, in five lines, and tell the user:** what the player does all the time, the goal, what presses them (time, enemies, falling), how it ends, the camera. Ask only
    when you cannot choose sensibly. A small game that is finished beats a large one that is not.
-2. **Set up.** New project: clone `https://github.com/mintdotgg/mint-threejs-skills` (`git clone --depth 1`), copy `starters/threejs-game/` as a whole, run `npm install`, `npm run models`, `npm run dev` (in the chat as above). Give it its own name: `title` and the background color in
+2. **Set up.** New project: scaffold the files from `references/kit.md` (`package.json`, `vite.config.js`, `index.html`, `src/kit/`, `src/main.js`), install `three` and `vite`, and start the dev server. Give it its own name: `title` and the background color in
    `index.html`, `name` in `package.json`, `sky` in `main.js`. Existing project: keep its structure and copy only the files of
    `src/kit/` that you need. They depend on `three` and on nothing else. In React Three Fiber use its own ways for canvas, loop and loading, and take from the kit
    `walker.js`, `car.js`, `input.js`, `shapes.js` and `feel.js`.
-3. **Find the models** before you write the world, because they decide how it looks. Take them from the list above, or search with the skill `free-3d-models`. In `models.json`
-   `{ "file": "chest.glb", "slug": "pirate-gold-chest" }` is enough, then `npm run models`. Look at the pictures first, a name can promise more than the model: `previewImageUrl` of the
-   connector, or `thumbs/<name>.jpg` in the copy from GitHub.
+3. **Find the models** before you write the world, because they decide how it looks. Search with `free-3d-models` (`search_free_3d_models`), inspect `previewImageUrl` or `show_free_3d_model` (a name can promise more than the model), and save the GLB files you pick into `public/models/`.
 4. **Make it playable with few things:** ground, player, goal, end. Replace what is in `src/main.js` and keep its order: world, rules, picture, flow. Give each kind of actor a file of its own, as `src/flock.js` does.
 5. **Then the world, then the feel** (below).
 6. **Check it**, look at the pictures, repair, check again.
