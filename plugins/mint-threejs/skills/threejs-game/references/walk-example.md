@@ -15,7 +15,7 @@ import { loadModel, preload, scatter, spread } from "./kit/models.js";
 import { createStage } from "./kit/stage.js";
 import { createWalker, createWorld } from "./kit/walker.js";
 
-const file = name => `models/${name}.glb`;
+const file = name => "models/" + (name) + ".glb";
 const stage = createStage({ sky: "#ffd9b0", sun: "#ffd9a0", sunFrom: [10, 9, 4], ambient: 0.5, fog: [50, 140] });
 const input = createInput(stage.canvas, { buttons: ["jump"] }), sound = createSound(), bursts = createBursts(stage.scene);
 const hud = createHud({ found: "Chests", time: "Time" }, { onSound: () => (sound.mute(), sound.muted) });
@@ -67,7 +67,7 @@ async function main() {
     view.behind(walker.facing);
     for (const chest of chests) { chest.found = false; chest.object.visible = true; }
     Object.assign(game, { phase: "play", found: 0, seconds: 0 });
-    hud.set("found", `0 of ${chests.length}`);
+    hud.set("found", "0 of " + (chests.length));
   }
 
   stage.onStep(dt => {
@@ -81,14 +81,14 @@ async function main() {
       chest.found = true;
       chest.object.visible = false;
       game.found += 1;
-      hud.set("found", `${game.found} of ${chests.length}`);
+      hud.set("found", (game.found) + " of " + (chests.length));
       sound.play("pickup", { pitch: 1 + game.found * 0.08 });
       bursts.burst(chest.object.position, { count: 24, colors: ["#ffd23f", "#fff1a8"] });
     }
     if (game.found < chests.length) return;
     game.phase = "end";
     sound.play("win");
-    void hud.card({ title: "All found!", text: `It took you ${Math.ceil(game.seconds)} seconds.`, button: "Play again" }).then(begin);
+    void hud.card({ title: "All found!", text: "It took you " + (Math.ceil(game.seconds)) + " seconds.", button: "Play again" }).then(begin);
   });
   stage.onFrame(dt => {
     view.update(dt, walker.position, input);
@@ -101,7 +101,7 @@ async function main() {
   Object.assign(game, { ready: true, phase: "start" });
   await hud.card({
     title: "Chest Hunt", button: "Play",
-    text: `Find ${chests.length} chests in the village.\n${input.touch ? "Left thumb to walk, right thumb to look around." : "WASD to walk, drag the mouse to look around, Space to jump, Shift to run."}`,
+    text: "Find " + (chests.length) + " chests in the village.\\n" + (input.touch ? "Left thumb to walk, right thumb to look around." : "WASD to walk, drag the mouse to look around, Space to jump, Shift to run."),
   });
   sound.wake();
   begin();

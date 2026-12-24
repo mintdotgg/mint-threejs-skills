@@ -61,7 +61,7 @@ The core of each kind, on the kit. All of it runs in `stage.onStep(dt => ...)` u
 
 ## Physics puzzles
 
-- For stacks, ropes, balls and hinges use Rapier (`@dimforge/rapier3d-compat`, `await RAPIER.init()`), not the walker. Set `world.timestep` to the `dt` of `onStep` and call
+- For stacks, ropes, balls and hinges use Rapier (Rapier3D WASM, `await RAPIER.init()`), not the walker. Set `world.timestep` to the `dt` of `onStep` and call
   `world.step()` once per step.
 - After the step copy `body.translation()` and `body.rotation()` to the model. Never the other way round, except for a kinematic body.
 - Shapes: `cuboid`, `ball`, `capsule`, `convexHull`. Heavy things on light ones shake, so keep masses within 1 to 10. `setCcdEnabled(true)` for what is small and fast.
@@ -74,7 +74,7 @@ many are won and how long they take. A simple bot should win about half of them.
 
 ## In an existing page
 
-`npm run build`, put `dist` on the site (for example at `/game/`), and then
+Build the production bundle and upload `dist/` to the site (for example at `/game/`), and then
 
 ```html
 <iframe src="/game/" title="Knight Hop, a jumping game" loading="lazy" allow="autoplay; fullscreen; gamepad" style="width: 100%; aspect-ratio: 16 / 9; border: 0"></iframe>
@@ -85,5 +85,5 @@ there instead. Look at the start card in a frame of 390 by 260 pixels.
 
 ## Publish
 
-`npm run build` makes `dist/`. itch.io: zip the content of `dist` (index.html at the top), upload it as "HTML", tick "This file will be played in the browser". GitHub Pages,
-Netlify, Cloudflare Pages: publish `dist`. `base: "./"` in `vite.config.js` makes all of them work.
+Build the static bundle into `dist/`. itch.io: zip the content of `dist` (index.html at the top), upload it as "HTML", tick "This file will be played in the browser". GitHub Pages,
+Netlify, Cloudflare Pages: publish `dist`. Configure relative base paths (`./`) in your bundler so all hosts serve assets cleanly.

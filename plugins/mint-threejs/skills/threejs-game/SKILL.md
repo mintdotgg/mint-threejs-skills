@@ -5,9 +5,9 @@ description: Builds, extends and repairs playable three.js browser games with re
 
 # Three.js game
 
-`references/kit.md` beside this file contains a complete small starter game (Sheep Rush) built on a kit of small, tested modules (`stage.js`, `models.js`, `shapes.js`, `input.js`, `walker.js`, `car.js`, `cameras.js`, `feel.js`, `hud.js`, `single.mjs`, `check.mjs`). **Start from this kit, even when the game looks quite different**, so lighting, real-world sizes, controls, touch, sound, start, pause, and end states work cleanly on desktop and mobile.
+`references/kit.md` beside this file contains a complete small starter game (Sheep Rush) built on a kit of small, tested browser modules (`stage.js`, `models.js`, `shapes.js`, `input.js`, `walker.js`, `car.js`, `cameras.js`, `feel.js`, `hud.js`). **Start from this kit, even when the game looks quite different**, so lighting, real-world sizes, controls, touch, sound, start, pause, and end states work cleanly on desktop and mobile.
 
-**Use real CC0 3D models for what the player looks at.** They save modelling time and look cohesive. Use the `mint-free-models` connector (`search_free_3d_models`) to search over 700 human-made and museum-scanned CC0 models, inspect `previewImageUrl` or `show_free_3d_model`, and save the selected GLB files into `public/models/`. Examples of ready low-poly slugs:
+**Use real CC0 3D models for what the player looks at.** They save modelling time and look cohesive. Use the `mint-free-models` connector (`search_free_3d_models`) to search over 700 human-made and museum-scanned CC0 models, inspect `previewImageUrl` or `show_free_3d_model`, and place the chosen GLB files in `public/models/`. Examples of ready low-poly slugs:
 
 | Theme | Names, a selection |
 | --- | --- |
@@ -26,95 +26,76 @@ There is no sailing ship, ordinary house, road, rock, coin, or cloud: `shapes.js
 
 ## In the chat: building a single-file artifact
 
-Create the Vite project from `references/kit.md`, place any downloaded or user-uploaded GLB files in `public/models/`, and use `single.mjs` (`npm run single`) to write `dist/single.html`. Publish `dist/single.html` as the artifact: your code and kit stay readable, Three.js loads from jsDelivr at the pinned version, and any bundled models are embedded inline so the artifact works without external fetches. Keep bundled models to roughly 1–4 MB total. If external model hosts cannot be reached in the chat sandbox and the user has not uploaded a GLB, tell the user and build cleanly with `shapes.js` and matching procedural meshes.
+Artifacts run in a sandboxed iframe that can load Three.js from jsDelivr via an import map, but cannot fetch external GLB files at runtime. To build a playable artifact from `references/kit.md`:
+- Keep your game code and the needed `src/kit/` modules readable inside a single HTML file with a pinned Three.js import map.
+- If the user has uploaded GLB files, embed them inline as base64 entries on `globalThis.__files` (`models.js` reads them automatically without fetching). Keep embedded models under roughly 1 to 4 MB total.
+- If no local GLB files are available in the chat environment, tell the user and build cleanly with `shapes.js` and matching procedural meshes while sharing direct `mint-free-models` links for local use.
 
 ## Done means
 
 - A stranger reads one card and knows what to do.
 - There is something to decide every few seconds, and a way to win, to lose and to start again without reloading.
 - It plays with keys and with a thumb.
-- You have seen it run in a browser, without an error, and looked at the pictures.
+- You verify layout, visibility, controls, and both win/lose states before handoff (and say clearly what you could not check in a live browser).
 
 ## The way there
 
-1. **Decide, in five lines, and tell the user:** what the player does all the time, the goal, what presses them (time, enemies, falling), how it ends, the camera. Ask only
-   when you cannot choose sensibly. A small game that is finished beats a large one that is not.
-2. **Set up.** New project: scaffold the files from `references/kit.md` (`package.json`, `vite.config.js`, `index.html`, `src/kit/`, `src/main.js`), install `three` and `vite`, and start the dev server. Give it its own name: `title` and the background color in
-   `index.html`, `name` in `package.json`, `sky` in `main.js`. Existing project: keep its structure and copy only the files of
-   `src/kit/` that you need. They depend on `three` and on nothing else. In React Three Fiber use its own ways for canvas, loop and loading, and take from the kit
-   `walker.js`, `car.js`, `input.js`, `shapes.js` and `feel.js`.
-3. **Find the models** before you write the world, because they decide how it looks. Search with `free-3d-models` (`search_free_3d_models`), inspect `previewImageUrl` or `show_free_3d_model` (a name can promise more than the model), and save the GLB files you pick into `public/models/`.
+1. **Decide, in five lines, and tell the user:** what the player does all the time, the goal, what presses them (time, enemies, falling), how it ends, the camera. Ask only when you cannot choose sensibly. A small game that is finished beats a large one that is not.
+2. **Set up.** For a new project, scaffold the modules from `references/kit.md` (`index.html`, `src/kit/`, `src/main.js`) with Three.js and the user's preferred bundler. Give it its own name (`title` and background color in `index.html`, `sky` in `main.js`). For an existing project, keep its structure and copy only the `src/kit/` modules you need—they depend on Three.js and nothing else. In React Three Fiber use its own canvas, loop, and loader, and reuse `walker.js`, `car.js`, `input.js`, `shapes.js`, and `feel.js`.
+3. **Find the models** before you write the world, because they decide how it looks. Search with `free-3d-models` (`search_free_3d_models`), inspect `previewImageUrl` or `show_free_3d_model` (a name can promise more than the model), and save the chosen GLB files into `public/models/`.
 4. **Make it playable with few things:** ground, player, goal, end. Replace what is in `src/main.js` and keep its order: world, rules, picture, flow. Give each kind of actor a file of its own, as `src/flock.js` does.
 5. **Then the world, then the feel** (below).
-6. **Check it**, look at the pictures, repair, check again.
-7. **Hand over:** how to start it, the controls, which constants at the top of `main.js` change the difficulty, who made the models.
+6. **Verify and repair** visual alignment, sizes, grounding, camera sightlines, and win/lose/restart flow on desktop and narrow mobile viewports.
+7. **Hand over:** how to run it, the controls, which constants at the top of `main.js` change difficulty, and who made each CC0 model.
 
 ## Kit
 
 | File | What it gives |
 | --- | --- |
-| `stage.js` | `createStage({ sky, look, shadowRadius, fog })`: renderer, light from all sides, sun with shadows, loop. Rules go in `onStep` (always 1/60 s), camera and effects in `onFrame`. `focus(point)` moves the shadows along. Coarser picture on slow devices |
+| `stage.js` | `createStage({ sky, look, shadowRadius, fog })`: renderer, environment light, sun with shadows, fixed-timestep loop. Rules go in `onStep` (always 1/60 s), camera and effects in `onFrame`. `focus(point)` moves the shadows along |
 | `models.js` | `loadModel(url, { height })` puts a model in its real size on the floor. `scatter(url, places, { height })` draws hundreds of copies cheaply. `spread(...)` makes places, `preload(...)` a progress bar, `seeded(n)` repeatable random numbers |
 | `shapes.js` | `createShapes()` for what the library lacks: `house`, `road`, `box`, `post`, `patch`. A whole town becomes one mesh, and its `solids` fit `createCar` and `world.box` |
 | `input.js` | Keys, mouse, gamepad and touch as `input.x`, `input.y`, `held("jump")`, `pressed("action")`, `takeLook()`. Pass `buttons: ["jump"]` for round buttons on phones, `stick: "anywhere"` when the camera turns by itself |
-| `walker.js` | `createWorld()` holds solid boxes, posts, ramps. `createWalker({ world, object })` walks, runs, jumps, climbs ramps, slides along walls, rides on `floors` that move, comes back after a fall. Forgives a late jump |
-| `car.js` | `createCar({ object, solids, limit })`: driving with a little slide. Stops at circles and turned boxes, stays in a round or square field, turns the parts of a model that are named "wheel" |
-| `cameras.js` | `followCamera` (behind a figure, turned by dragging), `chaseCamera` (behind a car), `highCamera` (from above). The first two take `world` and then stay out of walls |
-| `feel.js` | `createSound()` without files, `createBursts(scene)`, `createShake(camera)` |
+| `walker.js` | `createWorld()` holds solid boxes, posts, ramps. `createWalker({ world, object })` walks, runs, jumps, climbs ramps, slides along walls, rides moving `floors`, and recovers after a fall with coyote time |
+| `car.js` | `createCar({ object, solids, limit })`: driving with slight drift. Stops at circles and turned boxes, stays in a round or square field, turns parts named "wheel" |
+| `cameras.js` | `followCamera` (behind a figure, turned by dragging), `chaseCamera` (behind a car), `highCamera` (from above). The first two stay clear of walls |
+| `feel.js` | `createSound()` synthesized audio without files, `createBursts(scene)`, `createShake(camera)` |
 | `hud.js` | `createHud({ score: "Score" })`: values, short notes, and one card for start, pause and end. `createRecord(name)` keeps the best result |
-| `check.mjs` | Plays the game in a real browser as computer and phone, reports errors, shows both ends, takes pictures |
-| `single.mjs` | Makes the game one HTML file, for an artifact or an attachment |
 
-`references/walk-example.md` is a second complete game, for a figure on foot. `references/recipes.md` has the core of other kinds: racing, driving with errands, platforms, top-down shooting,
-runners, tower defense, first person, physics puzzles, how to find out whether a level can be won, and how to put a game into an existing page. Read what you need.
+`references/walk-example.md` is a second complete game for a figure on foot. `references/recipes.md` covers racing, delivery errands, platforms, top-down shooting, runners, tower defense, first person, physics puzzles, solvability checks, and embedding a game inside a web page.
 
 ## Rules that keep a game right
 
-- **Sizes in meters, one real measure for each model.** Files come in any size. Person 1.7 high, door 2.1, car 4.2 long, tree 6 to 12 high, house 6 to 9 high.
-- **Models face +z.** If one looks another way, give `turn` to `loadModel`, not to the actor.
-- **Rules in `onStep`, never in `onFrame`.** Movement that depends on the frame rate breaks on fast and on slow screens.
-- **Solid shapes are simple.** Boxes, posts and ramps a little smaller than what one sees, not the detailed model.
-- **One style.** Low-poly models with low-poly ones, realistic with realistic. `look: "film"` for realistic models.
-- **Things that stand still and repeat go through `scatter`.** Ten thousand triangles in one draw call are cheaper than a hundred in fifty.
-- **No new objects in `onStep`.** Make vectors once and reuse them, or the game stutters when the memory is cleaned.
-- **Reset, do not reload.** A `begin()` function puts everything back, as in both examples.
-- **Sound starts from the start button** (`sound.wake()`). Browsers block it before.
-- Show the maker of a model where the user has room for it, for example on the start card. CC0 does not ask for it, but it is good manners.
+- **Sizes in meters, one real measure for each model.** Files come in any size. Person 1.7 m high, door 2.1 m, car 4.2 m long, tree 6 to 12 m high, house 6 to 9 m high.
+- **Models face +z.** If one faces another way, pass `turn` to `loadModel`, not to the actor.
+- **Rules in `onStep`, never in `onFrame`.** Frame-rate-dependent movement breaks across displays.
+- **Solid shapes are simple.** Boxes, posts, and ramps slightly smaller than the visual mesh, never the high-poly model.
+- **One style.** Low-poly models with low-poly ones, realistic with realistic. Use `look: "film"` for realistic models.
+- **Repeating static objects go through `scatter`.** Ten thousand triangles in one draw call beat a hundred in fifty.
+- **No allocations inside `onStep`.** Reuse vectors to avoid garbage-collection stutter.
+- **Reset, do not reload.** A `begin()` function resets state cleanly.
+- **Start audio on the Play click** (`sound.wake()`). Browsers block audio before user gesture.
+- Credit the CC0 maker on the start card where space allows.
 
 ## Feel, cheapest first
 
-A sound for everything the player causes, higher with each success in a row. A burst where something is collected or hit. The camera opens up with speed. A shake on
-impact, small. Things hop or squash when they move, since free models have no skeleton. A note in the middle at the start and for the last ten seconds. Something on the
-ground (grass, stones, lines), or nobody sees how fast they are. Let the first ten seconds be easy.
+A synthesized sound for every player action, rising in pitch on streaks. Particle bursts on collect or hit. Camera FOV widening with speed. Small camera shake on impact. Gentle hop or squash on movement for unrigged models. Brief center notes at start and in the final ten seconds. Ground landmarks (grass, stones, lines) for sense of speed. Keep the first ten seconds welcoming.
 
-## Check
-
-```bash
-npm run build
-npm run preview            # in the background
-npm run check -- http://localhost:4173/ --press KeyW,KeyD --seconds 6
-```
-
-`check.mjs` needs Playwright, in the project or for the whole computer. Ask before you install it. `main.js` has to keep `window.__game = { ready, player }`, so that the check knows when the game has
-loaded and how far the player moved. With `window.__game.end = won => ...` it also shows how the game is lost and won, and that the button starts a new round. It exits with an error and says why when
-something is wrong. Then **open the pictures and look**: is the player visible and not hidden behind something, are sizes right, does anything float or sink,
-is the text readable, is the goal in sight? A check without errors says nothing about that. Without Playwright, say that you could not look, and ask the user to.
+## Common visual fixes
 
 | What you see | Why, and what to do |
 | --- | --- |
-| Models are black or dull | No light from around. `createStage` sets `scene.environment`; keep it |
-| A house as small as a shoe | No measure given to `loadModel` |
-| Something floats or sinks | It was placed by hand with its old origin. `loadModel` puts the lowest point at y = 0 |
+| Models are black or dull | No environment lighting. `createStage` sets `scene.environment`; keep it |
+| A house as small as a shoe | Missing real-world measure in `loadModel` |
+| Something floats or sinks | Placed manually with raw origin. `loadModel` sets lowest point at y = 0 |
 | Shadows stop a few meters away | Call `stage.focus(player.position)` in `onFrame`, or raise `shadowRadius` |
-| Shadows crawl or look like stripes | Raise `sunlight.shadow.normalBias` a little |
-| The figure falls through the floor | The ground was not given to `world.add`, or `world.build()` came too early |
-| Wrong direction when the view turns | `walker.step(dt, input, view.angle)` lacks the angle |
-| Works at home, 404 when published | An address begins with "/". Write `models/barn.glb`, without it |
-| Slow on a phone | `stage.renderer.info.render`: stay below about 150 calls and 300,000 triangles. Use `scatter`, fewer shadows, less fog distance |
-| Nothing happens on a phone | A button lies over the canvas, or `touch-action` is not `none` |
+| Shadows crawl or stripe | Raise `sunlight.shadow.normalBias` slightly |
+| Figure falls through the floor | Ground missing from `world.add`, or `world.build()` called too early |
+| Wrong movement direction when view turns | `walker.step(dt, input, view.angle)` is missing `view.angle` |
+| Works locally, 404 when hosted | Path starts with `/`. Use relative `models/barn.glb` |
+| Slow on mobile | Check `stage.renderer.info.render`: stay under ~150 draw calls and ~300,000 triangles |
+| Unresponsive on mobile | An overlay intercepts touches, or `touch-action` is not `none` |
 
 ## If a model does not exist
 
-Try another common word, then something similar that serves the game as well. Otherwise build it with `shapes.js` in the colors of the others (houses and roads are ready, crates, signs,
-benches and mailboxes are three or four boxes), or ask the user for a GLB of their own. Say which way you went. Figures in the library do not move their limbs. If the game needs that, Kenney and Quaternius offer free animated packs on their own sites:
-`loadModel` keeps the clips in `userData.animations` for an `AnimationMixer`.
+Try another common word, then a close substitute. Otherwise build it with `shapes.js` in matching colors, or ask the user for a GLB of their own. Figures in the library are static; for skeletal animation, `loadModel` preserves animation clips in `userData.animations` for an `AnimationMixer`.

@@ -1,37 +1,6 @@
 # Three.js Game Starter Kit
 
-Copy the files below into a new Vite + Three.js project (or only the modules you need from `src/kit/` into an existing project). Every module depends only on `three`.
-
-## `package.json`
-
-```json
-{
-  "name": "threejs-game",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "single": "node single.mjs",
-    "check": "node check.mjs"
-  },
-  "dependencies": {
-    "three": "0.187.0"
-  },
-  "devDependencies": {
-    "vite": "8.4.6"
-  }
-}
-```
-
-## `vite.config.js`
-
-```js
-// "./" makes the built game run from any folder: GitHub Pages, itch.io, a subfolder of a website.
-export default { base: "./", build: { chunkSizeWarningLimit: 900 } };
-```
+Copy these pure browser Three.js modules into your project (or only the modules you need from `src/kit/` into an existing project). Every module depends only on Three.js.
 
 ## `index.html`
 
@@ -175,9 +144,9 @@ export function createStage({
     dispose() {
       renderer.setAnimationLoop(null);
       observer.disconnect();
-      scene.traverse(node => {
-        node.geometry?.dispose();
-        for (const material of [node.material ?? []].flat()) {
+      scene.traverse(obj => {
+        obj.geometry?.dispose();
+        for (const material of [obj.material ?? []].flat()) {
           for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
           material.dispose();
         }
@@ -216,7 +185,7 @@ function open(url) {
       return { scene, animations, size: box.getSize(new THREE.Vector3()), middle: box.getCenter(new THREE.Vector3()), floor: box.min.y };
     }).catch(cause => {
       files.delete(url);
-      throw new Error(`Could not load ${url}. ${HARD_TO_FIND}`, { cause });
+      throw new Error("Could not load " + (url) + ". " + (HARD_TO_FIND), { cause });
     }));
   }
   return files.get(url);
@@ -251,10 +220,10 @@ export async function loadModel(url, { turn = 0, shadows = true, ownMaterials = 
   const file = await open(url);
   const scale = scaleFor(file.size, measure);
   const model = SkeletonUtils.clone(file.scene);
-  model.traverse(node => {
-    if (!node.isMesh) return;
-    node.castShadow = node.receiveShadow = shadows;
-    if (ownMaterials) node.material = Array.isArray(node.material) ? node.material.map(one => one.clone()) : node.material.clone();
+  model.traverse(obj => {
+    if (!obj.isMesh) return;
+    obj.castShadow = obj.receiveShadow = shadows;
+    if (ownMaterials) obj.material = Array.isArray(obj.material) ? obj.material.map(one => one.clone()) : obj.material.clone();
   });
   // Two groups, so that a game may turn and move the outer one freely.
   const fitted = new THREE.Group();
@@ -280,13 +249,13 @@ export async function scatter(url, places, { shadows = true, ...measure } = {}) 
   const scale = scaleFor(file.size, measure);
   const toFloor = new THREE.Matrix4().makeTranslation(-file.middle.x, -file.floor, -file.middle.z);
   const place = new THREE.Matrix4(), all = new THREE.Group(), turned = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-  file.scene.traverse(node => {
-    if (!node.isMesh) return;
-    const copies = new THREE.InstancedMesh(node.geometry, node.material, places.length);
+  file.scene.traverse(obj => {
+    if (!obj.isMesh) return;
+    const copies = new THREE.InstancedMesh(obj.geometry, obj.material, places.length);
     copies.castShadow = copies.receiveShadow = shadows;
     places.forEach(({ x, z, y = 0, turn = 0, scale: own = 1 }, index) => {
       place.compose(new THREE.Vector3(x, y, z), turned.setFromAxisAngle(up, turn), new THREE.Vector3().setScalar(scale * own));
-      copies.setMatrixAt(index, place.multiply(toFloor).multiply(node.matrixWorld));
+      copies.setMatrixAt(index, place.multiply(toFloor).multiply(obj.matrixWorld));
     });
     copies.computeBoundingSphere();
     all.add(copies);
@@ -474,7 +443,7 @@ export function createInput(canvas, { buttons = [], stick: area = "left", lookSp
     const left = event.pointerType === "touch" && (area === "anywhere" || event.clientX < innerWidth / 2) && ![...fingers.values()].some(finger => finger.left);
     if (event.pointerType === "touch") state.touch = true;
     fingers.set(event.pointerId, { left, x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY });
-    if (left) Object.assign(ring.style, { display: "block", left: `${event.clientX}px`, top: `${event.clientY}px` });
+    if (left) Object.assign(ring.style, { display: "block", left: (event.clientX) + "px", top: (event.clientY) + "px" });
   }, { signal });
   canvas.addEventListener("pointermove", event => {
     const finger = fingers.get(event.pointerId);
@@ -483,7 +452,7 @@ export function createInput(canvas, { buttons = [], stick: area = "left", lookSp
       const dx = event.clientX - finger.startX, dy = event.clientY - finger.startY, far = Math.max(1, Math.hypot(dx, dy) / 48);
       stick.x = dx / far / 48;
       stick.y = -dy / far / 48;
-      knob.style.transform = `translate(${dx / far}px, ${dy / far}px)`;
+      knob.style.transform = "translate(" + (dx / far) + "px, " + (dy / far) + "px)";
     } else {
       look.x += (event.clientX - finger.x) * lookSpeed;
       look.y += (event.clientY - finger.y) * lookSpeed;
@@ -687,9 +656,9 @@ const FRONT = /wheel.*front|front.*wheel/i, WHEEL = /wheel/i;
 export function createCar({ object, x = 0, z = 0, heading = 0, maxSpeed = 20, power = 14, brake = 30, reverse = 6, steering = 2.3, grip = 7, solids = [], limit = Infinity, radius }) {
   const position = new THREE.Vector3(x, 0, z), velocity = new THREE.Vector3(), front = new THREE.Vector3(), side = new THREE.Vector3();
   const wheels = [];
-  object.traverse(node => { if (WHEEL.test(node.name)) { node.rotation.order = "YXZ"; wheels.push({ node, steers: FRONT.test(node.name) }); } });
+  object.traverse(obj => { if (WHEEL.test(obj.name)) { obj.rotation.order = "YXZ"; wheels.push({ obj, steers: FRONT.test(obj.name) }); } });
   object.updateMatrixWorld(true);
-  const tire = wheels.length ? new THREE.Box3().setFromObject(wheels[0].node).getSize(new THREE.Vector3()).y / 2 : 0.35;
+  const tire = wheels.length ? new THREE.Box3().setFromObject(wheels[0].obj).getSize(new THREE.Vector3()).y / 2 : 0.35;
   const wide = object.userData.size?.x ?? 1.6, long = object.userData.size?.z ?? 3, own = radius ?? Math.min(wide, long) * 0.55;
   // A long vehicle touches with a circle at its front and one at its back.
   const reach = Math.max(0, long / 2 - own), ends = reach > own * 0.4 ? [reach, -reach] : [0];
@@ -740,7 +709,7 @@ export function createCar({ object, x = 0, z = 0, heading = 0, maxSpeed = 20, po
     }
   }
   function show() {
-    for (const { node, steers } of wheels) node.rotation.set(rolled, steers ? -steer * 0.45 : 0, 0);
+    for (const { obj, steers } of wheels) obj.rotation.set(rolled, steers ? -steer * 0.45 : 0, 0);
     object.position.copy(position);
     // The body leans to the outside of the curve.
     object.rotation.set(0, heading, -steer * Math.min(1, Math.abs(speed) / maxSpeed) * 0.06);
@@ -1023,7 +992,7 @@ export function createHud(values, { onSound } = {}) {
   for (const [name, label] of Object.entries(values)) {
     const cell = document.createElement("span");
     cells[name] = document.createElement("b");
-    cell.append(`${label} `, cells[name]);
+    cell.append((label) + " ", cells[name]);
     bar.append(cell);
   }
   bar.append(Object.assign(document.createElement("i"), { className: "hud-space" }));
@@ -1058,7 +1027,7 @@ export function createHud(values, { onSound } = {}) {
     loading(share) {
       card.hidden = false;
       title.textContent = "Loading";
-      text.textContent = `${Math.round(share * 100)} %`;
+      text.textContent = (Math.round(share * 100)) + " %";
       button.hidden = share < 1;
     },
     fail(error) {
@@ -1104,7 +1073,7 @@ import { createFlock } from "./flock.js";
 const FLOCK = 8, SECONDS = 90, FIELD = 42, SPEED = 17;
 const PEN = { x: 0, z: -22, radius: 7.5, gate: 0.62 };
 const inPen = (x, z, margin = 0) => Math.hypot(x - PEN.x, z - PEN.z) < PEN.radius - margin;
-const file = name => `models/${name}.glb`;
+const file = name => "models/" + (name) + ".glb";
 
 const stage = createStage({ sky: "#b7e0f7", shadowRadius: 30, fog: [70, 170] });
 const input = createInput(stage.canvas, { stick: "anywhere" }), sound = createSound();
@@ -1199,7 +1168,7 @@ async function main() {
     reset();
     car.moveTo(0, 30, Math.PI);
     Object.assign(game, { phase: "play", home: 0, left: SECONDS });
-    hud.set("home", `0 of ${FLOCK}`);
+    hud.set("home", "0 of " + (FLOCK));
     hud.note("Bring them home!");
   }
   async function end(won) {
@@ -1207,8 +1176,8 @@ async function main() {
     sound.play(won ? "win" : "lose");
     const took = Math.ceil(SECONDS - game.left);
     await hud.card(won
-      ? { title: "All home!", text: `You needed ${took} seconds.\nBest so far: ${record.offer(took)} seconds.`, button: "Play again" }
-      : { title: "Time is up", text: `${game.home} of ${FLOCK} sheep are in the pen.`, button: "Try again" });
+      ? { title: "All home!", text: "You needed " + (took) + " seconds.\\nBest so far: " + (record.offer(took)) + " seconds.", button: "Play again" }
+      : { title: "Time is up", text: (game.home) + " of " + (FLOCK) + " sheep are in the pen.", button: "Try again" });
     begin();
   }
 
@@ -1222,7 +1191,7 @@ async function main() {
     for (const sheep of flock) {
       if (!arrived(sheep)) continue;
       game.home += 1;
-      hud.set("home", `${game.home} of ${FLOCK}`);
+      hud.set("home", (game.home) + " of " + (FLOCK));
       sound.play("pickup", { pitch: 1 + game.home * 0.06 });
       bursts.burst({ x: sheep.x, y: 1, z: sheep.z }, { colors: ["#fff", "#ffe27a", "#ff9ec4"] });
     }
@@ -1251,7 +1220,7 @@ async function main() {
   game.phase = "start";
   await hud.card({
     title: "Sheep Rush",
-    text: `Drive around the flock and push all ${FLOCK} sheep into the pen. You have ${SECONDS} seconds.\n${input.touch ? "Hold your thumb down and push where you want to go." : "Arrow keys or WASD to drive."}`,
+    text: "Drive around the flock and push all " + (FLOCK) + " sheep into the pen. You have " + (SECONDS) + " seconds.\\n" + (input.touch ? "Hold your thumb down and push where you want to go." : "Arrow keys or WASD to drive."),
     button: "Play",
   });
   sound.wake();
@@ -1338,163 +1307,4 @@ export function createFlock(objects, { pen, field, solids = [] }) {
     },
   };
 }
-```
-
-## `single.mjs`
-
-```js
-// node single.mjs (npm run single): writes dist/single.html, the page as ONE file, for an artifact in Claude's chat, an attachment or a double click.
-// Your code and the kit stand in it as readable text, three.js comes from jsDelivr in the version of this project, and the models are inside, because an
-// artifact may not fetch files. Change the source and run this again, not the file. Works for any Vite project with its models in public/models.
-import { readdir, readFile, stat, writeFile } from "node:fs/promises";
-import { build } from "vite";
-
-await build({ logLevel: "warn", build: { minify: false, rolldownOptions: { external: /^three(\/|$)/, output: { codeSplitting: false } } } });
-
-const { version } = JSON.parse(await readFile(new URL("./node_modules/three/package.json", import.meta.url), "utf8")), three = `https://cdn.jsdelivr.net/npm/three@${version}/`;
-const dist = new URL("./dist/", import.meta.url), text = name => readFile(new URL(name, dist), "utf8");
-let page = await text("index.html");
-/** Puts a file in the place of the tag that loads it. */
-async function put(pattern, wrap) {
-  for (const [tag, address] of [...page.matchAll(pattern)]) {
-    const content = await text(address);
-    page = page.replace(tag, () => wrap(content));
-  }
-}
-await put(/<script type="module"[^>]* src="([^"]+)"[^>]*><\/script>/g, code => `<script type="module">\n${code.replaceAll("</script", "<\\/script").replaceAll("<!--", "<\\!--")}</script>`);
-await put(/<link rel="stylesheet"[^>]* href="([^"]+)"[^>]*>/g, style => `<style>\n${style}</style>`);
-
-const names = (await readdir(dist, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile()).map(entry => entry.name);
-const models = await readdir(new URL("models/", dist)).then(all => all.filter(name => name.endsWith(".glb")), () => []);
-const packed = await Promise.all(models.map(async name => `"${name}": "${(await readFile(new URL(`models/${name}`, dist))).toString("base64")}"`));
-const imports = JSON.stringify({ imports: { three: `${three}build/three.module.js`, "three/addons/": `${three}examples/jsm/` } });
-page = page.replace(/<script/, first => `<script type="importmap">${imports}</script>\n    ${first}`);
-// At the very end, so that whoever reads the page meets the code first. The program waits for it.
-page = page.replace(/<\/body>/, last => `<script>\nglobalThis.__files = {\n${packed.join(",\n")}\n};\n</script>\n  ${last}`);
-await writeFile(new URL("single.html", dist), page);
-
-const { size } = await stat(new URL("single.html", dist)), missing = names.filter(name => !/\.(glb|js|css|html)$/.test(name));
-console.log(`dist/single.html  ${(size / 1024 / 1024).toFixed(1)} MB, with ${models.length} models inside`);
-if (names.filter(name => name.endsWith(".js")).length > 1) console.log("There is more than one script file. Update Vite to version 8, or import everything at the top instead of with import().");
-if (missing.length) console.log(`Not inside, because the page loads them by itself: ${missing.join(", ")}`);
-```
-
-## `check.mjs`
-
-```js
-// node check.mjs [address or file.html] [--press KeyW,KeyD] [--seconds 6] [--out shots]
-// Opens the game in a real browser, once as a computer with keys and once as a phone with a thumb, starts it, plays a few seconds and tells
-// what it saw. "moved" is the way window.__game.player went.
-// Needs Playwright, in the project (npm install --save-dev playwright, then npx playwright install chromium) or for the whole computer.
-import { execSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { mkdir } from "node:fs/promises";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
-
-const args = process.argv.slice(2), option = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback);
-const address = args[0]?.startsWith("http") ? args[0] : args[0]?.endsWith(".html") ? pathToFileURL(resolve(args[0])).href : "http://localhost:4173/";
-const keys = option("press", "KeyW").split(","), seconds = Number(option("seconds", 6)), out = option("out", "shots");
-const everywhere = () => import(pathToFileURL(`${execSync("npm root -g").toString().trim()}/playwright/index.mjs`).href);
-const { chromium } = await import("playwright").catch(() => import("playwright-core")).catch(everywhere).catch(() => {
-  console.error("Playwright is missing. Install it in this project, or open the game in a browser and look at it yourself.");
-  process.exit(2);
-});
-await mkdir(out, { recursive: true });
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-let failed = false;
-/** Whether the middle of a picture has hardly more than one color: the scene is not there, whatever the console says. */
-const isEmpty = (page, picture) => page.evaluate(async data => {
-  const image = new Image(), small = new OffscreenCanvas(48, 27).getContext("2d"), colors = new Map();
-  image.src = `data:image/png;base64,${data}`;
-  await image.decode();
-  small.drawImage(image, image.width * 0.15, image.height * 0.25, image.width * 0.7, image.height * 0.65, 0, 0, 48, 27);
-  const { data: dots } = small.getImageData(0, 0, 48, 27);
-  for (let at = 0; at < dots.length; at += 4) {
-    const color = `${dots[at] >> 4} ${dots[at + 1] >> 4} ${dots[at + 2] >> 4}`;
-    colors.set(color, (colors.get(color) ?? 0) + 1);
-  }
-  return Math.max(...colors.values()) > 48 * 27 * 0.97;
-}, picture.toString("base64"));
-for (const [name, options] of Object.entries({
-  computer: { viewport: { width: 1280, height: 720 } },
-  phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 },
-})) {
-  const page = await browser.newPage(options), problems = [];
-  page.on("console", message => { if (message.type() === "error") problems.push(message.text()); });
-  page.on("pageerror", error => problems.push(String(error)));
-  page.on("response", response => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`); });
-  // Where the CDN cannot be reached, as in Claude's chat, three.js comes from this project.
-  await page.route("https://cdn.jsdelivr.net/npm/three@*/**", route => {
-    const path = resolve("node_modules/three", new URL(route.request().url()).pathname.split("/").slice(3).join("/"));
-    return existsSync(path) ? route.fulfill({ path, contentType: "text/javascript", headers: { "Access-Control-Allow-Origin": "*" } }) : route.continue();
-  });
-  await page.goto(address);
-  const ready = await page.waitForFunction(() => window.__game?.ready, null, { timeout: 60_000 }).then(() => true, () => false);
-  if (!ready) problems.push("window.__game.ready did not become true within a minute");
-  await page.waitForTimeout(800);
-  const shoot = async what => {
-    // Drawing without a graphics card is slow. One picture that does not come is no fault of the game.
-    const picture = await page.screenshot({ path: `${out}/${name}-${what}.png`, timeout: 60_000 }).catch(() => null);
-    if (!picture) console.log(`${name}-${what}.png could not be taken`);
-    else if (await isEmpty(page, picture)) problems.push(`${name}-${what}.png shows no scene`);
-  };
-  const pressStart = async () => {
-    const card = page.locator("[role=dialog] button:visible"), start = (await card.count()) ? card.last() : page.locator("button:visible").last();
-    if (await start.count()) await start.click();
-  };
-  await shoot("start");
-  await pressStart();
-  await page.waitForTimeout(300);
-  // The whole way counts, not how far away the player ends: whoever falls and comes back has moved, too.
-  await page.evaluate(() => {
-    const at = window.__game?.player, last = at && { x: at.x, y: at.y, z: at.z };
-    window.__way = at ? 0 : null;
-    if (at) setInterval(() => { window.__way += Math.hypot(at.x - last.x, at.y - last.y, at.z - last.z); Object.assign(last, { x: at.x, y: at.y, z: at.z }); }, 50);
-  });
-  // The phone gets no keys: one thumb goes down on the left side and pushes up, the other one taps the round buttons.
-  const { width, height } = options.viewport, touch = options.hasTouch ? await page.context().newCDPSession(page) : null;
-  const thumb = { x: width * 0.25, y: height * 0.75 - 60, id: 1 }, hold = keys.filter(key => key !== "Space");
-  const fingers = (type, points) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: points });
-  const buttons = touch ? await page.locator("button:visible").evaluateAll(all => all.filter(one => getComputedStyle(one).borderRadius === "50%")
-    .map(one => { const box = one.getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2, id: 2 }; })) : [];
-  if (touch) {
-    await fingers("touchStart", [{ ...thumb, y: thumb.y + 60 }]);
-    await fingers("touchMove", [thumb]);
-  } else for (const key of hold) await page.keyboard.down(key);
-  for (let second = 0; second < seconds; second += 1) {
-    if (second === Math.floor(seconds / 2)) await shoot("play");
-    // A point that is missing from the next message is a finger that went up. "touchEnd" would lift the thumb, too.
-    if (touch) for (const button of buttons) { await fingers("touchStart", [thumb, button]); await page.waitForTimeout(120); await fingers("touchMove", [thumb]); }
-    else if (keys.includes("Space")) await page.keyboard.press("Space", { delay: 200 });
-    await page.waitForTimeout(800);
-  }
-  if (touch) await fingers("touchEnd", []);
-  else for (const key of hold) await page.keyboard.up(key);
-  await shoot("later");
-  const moved = await page.evaluate(() => window.__way);
-  if (moved === null) problems.push("window.__game.player is missing, so nobody knows whether the player moves");
-  else if (moved < 0.5) problems.push(`the player moved only ${moved.toFixed(2)} m in ${seconds} s with ${touch ? "a thumb" : keys.join(" and ")}`);
-  // If the game offers window.__game.end(won), both ends are shown, and the button has to start a new round.
-  const ends = {};
-  for (const won of [false, true]) {
-    if (!(await page.evaluate(() => typeof window.__game?.end === "function"))) break;
-    await page.evaluate(value => window.__game.end(value), won);
-    await page.waitForSelector("[role=dialog] button:visible", { timeout: 5_000 }).catch(() => {});
-    await page.waitForTimeout(300);
-    await shoot(won ? "won" : "lost");
-    await pressStart();
-    await page.waitForTimeout(300);
-    const phase = await page.evaluate(() => window.__game.phase);
-    ends[won ? "won" : "lost"] = `new round: ${phase}`;
-    if (phase === "end") problems.push(`the button after ${won ? "winning" : "losing"} does not start a new round`);
-  }
-  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) problems.push("the page is wider than the screen");
-  if (problems.length) failed = true;
-  console.log(name, JSON.stringify({ moved: moved === null ? null : `${moved.toFixed(1)} m`, ...ends, problems }, null, 1));
-  await page.close();
-}
-await browser.close();
-console.log(`${failed ? "Something is wrong, see problems." : "No error."} Pictures are in ${out}/. Look at each one: is the player visible, are sizes right, does anything float or sink, is the text readable?`);
-process.exitCode = failed ? 1 : 0;
 ```

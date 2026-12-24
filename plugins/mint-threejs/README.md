@@ -2,7 +2,7 @@
 
 Ask Claude for a three.js game and you often get cubes on a gray plane. With this plugin it builds with real models in their real size, good light, tested controls and sound, on a computer and on a phone.
 
-Claude wrote this game with the plugin from these words: "Make me a browser game where I drive a delivery van through a small town and bring parcels to houses before the time runs out. It should look nice and work on my phone too." [Play it, and three more, in your browser](https://mintdotgg.github.io/mint-threejs-skills/).
+Claude wrote Parcel Dash with these skills from a two-sentence prompt. [Play four example games in your browser](https://mintdotgg.github.io/mint-threejs-skills/).
 
 ## What you can ask for
 
@@ -16,7 +16,7 @@ Claude wrote this game with the plugin from these words: "Make me a browser game
 
 | Skill | What it does |
 | --- | --- |
-| `threejs-game` | Builds a playable game on a small starter kit: light and shadows, models in meters, walking, driving, cameras, keys, gamepad and touch, sounds without files, start and end screens. Includes recipes for racing, platforms, shooting, runners, tower defense, and first person |
+| `threejs-game` | Builds a playable game on a small starter kit: light and shadows, models in meters, walking, driving, cameras, keys, gamepad and touch, synthesized audio, start and end screens. Includes recipes for racing, platforms, shooting, runners, tower defense, and first person |
 | `threejs-website` | Puts a model on a web page: loads only when nearby, frames itself, leaves the page free to scroll, works with keyboard navigation, and supports material recoloring. Includes notes for React Three Fiber |
 | `free-3d-models` | Finds models in the free library and explains how to use them in three.js, Babylon.js, Unity, Unreal, Godot, or Blender |
 
@@ -24,17 +24,10 @@ The included connector `mint-free-models` searches more than 700 CC0 models by P
 
 No account, no API key, and no payment are needed.
 
-To install from GitHub in Claude Code:
-
-```text
-/plugin install mint-threejs --marketplace mintdotgg/mint-threejs-skills
-```
-
-## What it sends, downloads, and runs
+## What it sends and runs
 
 - **Sent:** the words Claude searches for and the slug of a model it opens go to `https://mcp.mint.gg/mcp/library`. Call counts are tracked without storing search queries. Your code and conversation are not sent.
-- **Downloaded:** only the GLB models you choose to fetch from `mint.gg` into your project.
-- **Run:** nothing by itself. There are no hooks and no background processes. The starter kit uses `three` and `vite` in your project when you choose to run it. `single.mjs` bundles a built page into one HTML file. The optional `check.mjs` opens your built page locally in Playwright if installed.
+- **Run:** nothing by itself. There are no hooks and no background processes. The skills provide browser Three.js reference modules and guidance for your project.
 
 ## Good to know
 
