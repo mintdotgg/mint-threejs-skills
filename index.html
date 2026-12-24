@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Three.js games that Claude builds with the Mint plugin</title>
-    <meta name="description" content="Play three small three.js games in the browser. Claude wrote Parcel Dash from two sentences with the free Mint three.js plugin." />
+    <meta name="description" content="Play four small three.js games in the browser. Claude wrote two of them from two sentences each, with the free Mint three.js plugin." />
     <meta property="og:title" content="Three.js games that Claude builds with the Mint plugin" />
-    <meta property="og:description" content="Play three small games in the browser and see what the free plugin does." />
+    <meta property="og:description" content="Play four small games in the browser. Claude wrote two of them from two sentences each." />
     <meta property="og:image" content="https://mintdotgg.github.io/mint-threejs-skills/images/parcel-dash.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://mintdotgg.github.io/mint-threejs-skills/" />
@@ -24,42 +24,55 @@
       article div { padding: 18px 20px 20px; }
       img { display: block; width: 100%; height: auto; }
       blockquote { margin: 0 0 14px; padding: 10px 14px; background: #eef6f1; border-radius: 10px; max-width: 65ch; }
-      .first { display: grid; grid-template-columns: 3fr 2fr; margin: 28px 0 20px; }
-      .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-bottom: 44px; }
+      h3 { font-size: 22px; margin: 0 0 8px; }
+      .group { margin-top: 34px; }
+      .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin: 18px 0 40px; }
       .play { display: inline-block; background: var(--go); color: #fff; text-decoration: none; font-weight: 650; padding: 11px 22px; border-radius: 10px; }
       .play:hover { background: #096544; }
       a:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
       pre { background: #12241c; color: #e6f5ec; padding: 14px 16px; border-radius: 12px; overflow-x: auto; font-size: 15px; }
-      @media (max-width: 760px) { .first { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
     <main>
       <h1>Ask Claude for a game, get one you can play</h1>
       <p>The free Mint plugin gives Claude a tested three.js starter kit and a search over 700 free 3D models that people made or scanned. These games run in your browser, on a computer or a phone.</p>
-      <article class="first">
-        <a href="parcel-dash/"><img src="images/parcel-dash.jpg" width="1280" height="720" alt="A delivery truck with parcels drives through a small low-poly town" /></a>
-        <div>
-          <h2>Parcel Dash</h2>
-          <p>Claude (Sonnet 5.6) wrote this game with the plugin, in one go, from these words:</p>
-          <blockquote>Make me a browser game where I drive a delivery van through a small town and bring parcels to houses before the time runs out. It should look nice and work on my phone too.</blockquote>
-          <a class="play" href="parcel-dash/">Play Parcel Dash</a>
-        </div>
-      </article>
+      <h2 class="group">Claude wrote these two</h2>
+      <p>Claude (Sonnet 5.6) wrote each of them with the plugin, from the words you see. The vehicles, people, trees and buildings that are not simple shapes come from the free library.</p>
+      <div class="two">
+        <article>
+          <a href="parcel-dash/"><img src="images/parcel-dash.jpg" width="1280" height="720" alt="A delivery truck with parcels drives through a small low-poly town" /></a>
+          <div>
+            <h3>Parcel Dash</h3>
+            <blockquote>Make me a browser game where I drive a delivery van through a small town and bring parcels to houses before the time runs out. It should look nice and work on my phone too.</blockquote>
+            <a class="play" href="parcel-dash/">Play Parcel Dash</a>
+          </div>
+        </article>
+        <article>
+          <a href="knight-hop/"><img src="images/knight-hop.jpg" width="1280" height="720" alt="A little knight on a floating island, with coins and more islands ahead" /></a>
+          <div>
+            <h3>Knight Hop</h3>
+            <blockquote>I want a 3D jumping game for my website: a little knight jumps from island to island, collects coins and must not fall. Should be playable on phones too.</blockquote>
+            <a class="play" href="knight-hop/">Play Knight Hop</a>
+          </div>
+        </article>
+      </div>
+      <h2 class="group">These come with the plugin</h2>
+      <p>Claude starts from one of them and replaces what is in it.</p>
       <div class="two">
         <article>
           <a href="sheep-rush/"><img src="images/sheep-rush.jpg" width="1280" height="720" alt="A tractor drives towards a flock of sheep in front of a red barn" /></a>
           <div>
-            <h2>Sheep Rush</h2>
-            <p>Push the flock into the pen before the time is up. This is the starter that comes with the plugin.</p>
+            <h3>Sheep Rush</h3>
+            <p>Push the flock into the pen before the time is up.</p>
             <a class="play" href="sheep-rush/">Play Sheep Rush</a>
           </div>
         </article>
         <article>
           <a href="chest-hunt/"><img src="images/chest-hunt.jpg" width="1280" height="720" alt="A knight stands in a medieval village, a treasure chest on a stone block" /></a>
           <div>
-            <h2>Chest Hunt</h2>
-            <p>Walk, run and jump through a village and find five chests. The plugin's example for games on foot.</p>
+            <h3>Chest Hunt</h3>
+            <p>Walk, run and jump through a village and find five chests.</p>
             <a class="play" href="chest-hunt/">Play Chest Hunt</a>
           </div>
         </article>
