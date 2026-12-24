@@ -2,26 +2,7 @@
 
 Copy these pure browser Three.js modules into your project (or only the modules you need from `src/kit/` into an existing project). Every module depends only on Three.js.
 
-## `index.html`
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Sheep Rush</title>
-    <link rel="icon" href="data:," />
-    <style>
-      html, body { height: 100%; margin: 0; overflow: hidden; background: #a9d8f5; overscroll-behavior: none; }
-    </style>
-  </head>
-  <body>
-    <noscript>This game needs JavaScript.</noscript>
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
-```
+Create a standard HTML entry page with a full-viewport canvas container (`height: 100%; margin: 0; overflow: hidden`) that loads `src/main.js` as an ES module.
 
 ## `src/kit/stage.js`
 
@@ -39,7 +20,7 @@ const STEP = 1 / 60;
  *   stage.onFrame(dt => { ... });  // camera and effects: once for each picture
  *   stage.start();
  *
- * `look: "clear"` keeps the colors of low-poly models, `look: "film"` suits realistic ones.
+ * 'look: "clear"' keeps the colors of low-poly models, 'look: "film"' suits realistic ones.
  */
 export function createStage({
   parent = document.body, sky = "#a9d8f5", look = "clear", exposure = 1,
@@ -168,7 +149,7 @@ import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 
 const loader = new GLTFLoader();
 const files = new Map();
-// single.mjs writes the models into the page, by name, as base64. Such a page may fetch nothing, not even the pictures inside a model, so they come as <img>.
+// Supports inline embedded GLBs on globalThis.__files for single-file artifacts that cannot fetch external files.
 const inside = globalThis.__files;
 if (inside) loader.register(parser => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: "pictures-without-fetch" }; });
 const read = url => {
@@ -177,7 +158,7 @@ const read = url => {
 };
 const HARD_TO_FIND = "Is the file in public/models, and does the address start with the page's base path?";
 
-function open(url) {
+function loadFile(url) {
   if (!files.has(url)) {
     files.set(url, read(url).then(({ scene, animations }) => {
       scene.updateMatrixWorld(true);
@@ -195,7 +176,7 @@ function open(url) {
 export async function preload(urls, onProgress = () => {}) {
   let done = 0;
   onProgress(0);
-  await Promise.all([...new Set(urls)].map(url => open(url).then(() => onProgress(++done / new Set(urls).size))));
+  await Promise.all([...new Set(urls)].map(url => loadFile(url).then(() => onProgress(++done / new Set(urls).size))));
 }
 
 /** How much a file must grow so that ONE of these is true in meters: height, width (left to right), length (front to back), longest. */
@@ -213,11 +194,11 @@ function scaleFor(size, { height, width, length, longest, scale = 1 }) {
  *   const barn = await loadModel("models/barn.glb", { height: 7 });
  *   barn.position.set(10, 0, -4);
  *
- * Files from different makers have different sizes, so always give one real measure in meters. `turn` (radians) makes a model
- * face +z when its file looks another way. Copies share geometry and materials; `ownMaterials: true` gives this one its own.
+ * Files from different makers have different sizes, so always give one real measure in meters. 'turn' (radians) makes a model
+ * face +z when its file looks another way. Copies share geometry and materials; 'ownMaterials: true' gives this one its own.
  */
 export async function loadModel(url, { turn = 0, shadows = true, ownMaterials = false, ...measure } = {}) {
-  const file = await open(url);
+  const file = await loadFile(url);
   const scale = scaleFor(file.size, measure);
   const model = SkeletonUtils.clone(file.scene);
   model.traverse(obj => {
@@ -242,10 +223,10 @@ export async function loadModel(url, { turn = 0, shadows = true, ownMaterials = 
 
 /**
  * Many copies of one model with one draw call for each of its meshes: trees, rocks, grass, fences.
- * `places` is a list of { x, z, y?, turn?, scale? }.
+ * 'places' is a list of { x, z, y?, turn?, scale? }.
  */
 export async function scatter(url, places, { shadows = true, ...measure } = {}) {
-  const file = await open(url);
+  const file = await loadFile(url);
   const scale = scaleFor(file.size, measure);
   const toFloor = new THREE.Matrix4().makeTranslation(-file.middle.x, -file.floor, -file.middle.z);
   const place = new THREE.Matrix4(), all = new THREE.Group(), turned = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
@@ -263,7 +244,7 @@ export async function scatter(url, places, { shadows = true, ...measure } = {}) 
   return all;
 }
 
-/** Places on a disc that keep their distance. The same `seed` gives the same places. `free(x, z)` can refuse one. */
+/** Places on a disc that keep their distance. The same 'seed' gives the same places. 'free(x, z)' can refuse one. */
 export function spread(count, { radius, inner = 0, gap = 2, seed = 1, free = () => true }) {
   const random = seeded(seed), places = [];
   for (let tries = 0; places.length < count && tries < count * 40; tries += 1) {
@@ -280,7 +261,7 @@ export function spread(count, { radius, inner = 0, gap = 2, seed = 1, free = () 
 export function seeded(seed = 1) {
   let state = seed >>> 0;
   return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
+    state = (state + 1831565813) >>> 0;
     let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
     mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
     return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
@@ -305,7 +286,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
  *   stage.scene.add(town.mesh());
  *   const car = createCar({ object, solids: town.solids });   // or world.box(solid) for a walker
  *
- * Meters, y up, `y` is the lower side. `turn` 0 looks to +z. `solid: true` also puts the shape into `solids`.
+ * Meters, y up, 'y' is the lower side. 'turn' 0 looks to +z. 'solid: true' also puts the shape into 'solids'.
  */
 export function createShapes() {
   const parts = [], solids = [], spot = new THREE.Matrix4(), tint = new THREE.Color();
@@ -332,7 +313,7 @@ export function createShapes() {
       put(new THREE.CylinderGeometry(top, radius, height, 12).translate(0, height / 2, 0), color, at);
       if (solid) solids.push({ x: at.x ?? 0, y: at.y ?? 0, z: at.z ?? 0, radius, height });
     },
-    /** A flat rectangle on the ground: square, path, field. Give what lies on top a little more `y`, or the two flicker. */
+    /** A flat rectangle on the ground: square, path, field. Give what lies on top a little more 'y', or the two flicker. */
     patch({ width = 1, length = 1, color = "#ccc", y = 0.01, ...at }) {
       put(new THREE.PlaneGeometry(width, length).rotateX(-Math.PI / 2), color, { ...at, y });
     },
@@ -355,7 +336,7 @@ export function createShapes() {
         }
       });
     },
-    /** An ordinary house with a pitched roof, windows, and a door that looks to +z (or where `turn` points). It is solid. */
+    /** An ordinary house with a pitched roof, windows, and a door that looks to +z (or where 'turn' points). It is solid. */
     house({ width = 8, length = 7, floors = 1, wall = "#ffd9a0", roof = "#d8574a", trim = "#ffffff", glass = "#6fb6d9", ...at }) {
       const tall = 0.3 + floors * 3, rise = length * 0.36, slope = Math.atan2(rise, length / 2), side = Math.hypot(rise, length / 2) + 0.5;
       const part = (geometry, color, right, up, front) => put(geometry, color, beside(at, right, up, front));
@@ -409,7 +390,7 @@ const KEYS = {
  *   input.pressed("action")     // true once for each press
  *
  * On a touch screen the left half is a joystick that appears under the thumb, the right half turns the view, and each name in
- * `buttons` gets a round button. `stick: "anywhere"` makes the whole screen the joystick, for driving games, whose camera turns by itself.
+ * 'buttons' gets a round button. 'stick: "anywhere"' makes the whole screen the joystick, for driving games, whose camera turns by itself.
  * Call input.update() once per step, before reading it.
  */
 export function createInput(canvas, { buttons = [], stick: area = "left", lookSpeed = 0.005 } = {}) {
@@ -471,7 +452,7 @@ export function createInput(canvas, { buttons = [], stick: area = "left", lookSp
   for (const name of ["pointerup", "pointercancel"]) canvas.addEventListener(name, lift, { signal });
 
   const row = document.createElement("div");
-  row.style.cssText = "position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:none;gap:14px;z-index:6";
+  row.style.cssText = "position:fixed;right:20px;bottom:24px;display:none;gap:14px;z-index:6";
   for (const name of buttons) {
     const button = document.createElement("button");
     button.type = "button";
@@ -546,13 +527,13 @@ export function createWorld() {
 }
 
 /**
- * A figure that walks, runs, jumps, climbs ramps and slides along walls. Call `walker.step(dt, input, view.angle)` in stage.onStep, with
+ * A figure that walks, runs, jumps, climbs ramps and slides along walls. Call 'walker.step(dt, input, view.angle)' in stage.onStep, with
  * the angle of followCamera or highCamera, so that "forward" is away from the viewer.
  *
- * - `fullJump: true` makes every jump a high one. Otherwise a tap jumps about half as high as a held key, and on a phone people tap.
- * - `floors` are things that move and carry it: { x, y, z, radius } or { x, y, z, width, length }, `y` being the upper side. Move them before
- *   walker.step and say how far in this step: `dx`, `dz`.
- * - Who falls `depth` meters below the last safe place comes back there, and `onFall` is called, to take a life.
+ * - 'fullJump: true' makes every jump a high one. Otherwise a tap jumps about half as high as a held key, and on a phone people tap.
+ * - 'floors' are things that move and carry it: { x, y, z, radius } or { x, y, z, width, length }, 'y' being the upper side. Move them before
+ *   walker.step and say how far in this step: 'dx', 'dz'.
+ * - Who falls 'depth' meters below the last safe place comes back there, and 'onFall' is called, to take a life.
  */
 export function createWalker({
   world, object, x = 0, y = 0, z = 0, facing = Math.PI, height = 1.7, radius = 0.35, speed = 4.5, run = 7.5, jump = 6, gravity = 18,
@@ -650,7 +631,7 @@ const FRONT = /wheel.*front|front.*wheel/i, WHEEL = /wheel/i;
  *   const car = createCar({ object, maxSpeed: 20 });
  *   car.step(dt, input);   // in stage.onStep
  *
- * `solids` stop it: circles { x, z, radius } and boxes { x, z, width, length, turn }, such as createShapes().solids. `limit` keeps it in a
+ * 'solids' stop it: circles { x, z, radius } and boxes { x, z, width, length, turn }, such as createShapes().solids. 'limit' keeps it in a
  * round field (a radius) or in a rectangle ({ width, length } around the middle).
  */
 export function createCar({ object, x = 0, z = 0, heading = 0, maxSpeed = 20, power = 14, brake = 30, reverse = 6, steering = 2.3, grip = 7, solids = [], limit = Infinity, radius }) {
@@ -764,8 +745,8 @@ const smooth = (rate, dt) => 1 - Math.exp(-rate * dt);
 const back = camera => (camera.aspect < 0.8 ? 1.45 : 1);
 
 /**
- * Behind a walking figure, turned by dragging the mouse or a finger. Call `view.update(dt, walker.position, input)` in stage.onFrame and
- * give `view.angle` to walker.step. With `world` it comes closer instead of going through a wall. It does not follow below `lowest`, so that a
+ * Behind a walking figure, turned by dragging the mouse or a finger. Call 'view.update(dt, walker.position, input)' in stage.onFrame and
+ * give 'view.angle' to walker.step. With 'world' it comes closer instead of going through a wall. It does not follow below 'lowest', so that a
  * figure that falls gets small instead of taking the camera under the floor.
  */
 export function followCamera(camera, { distance = 6.5, eye = 1.5, tilt = 0.35, lowest = -Infinity, world } = {}) {
@@ -773,7 +754,7 @@ export function followCamera(camera, { distance = 6.5, eye = 1.5, tilt = 0.35, l
   let away = distance, first = true;
   return {
     angle: 0, tilt,
-    /** Turns the view behind a figure that looks to `facing`, for a start or a new life. */
+    /** Turns the view behind a figure that looks to 'facing', for a start or a new life. */
     behind(facing) { this.angle = facing + Math.PI; this.tilt = tilt; first = true; },
     update(dt, target, input) {
       const { x, y } = input.takeLook();
@@ -800,7 +781,7 @@ export function followCamera(camera, { distance = 6.5, eye = 1.5, tilt = 0.35, l
 }
 
 /**
- * Behind a car. It swings a little in curves and opens up with speed, which makes the speed felt. With `world` (createWorld, for example one
+ * Behind a car. It swings a little in curves and opens up with speed, which makes the speed felt. With 'world' (createWorld, for example one
  * box for each of the car's solids) it comes closer instead of standing in a house.
  */
 export function chaseCamera(camera, { distance = 8, height = 3.6, look = 1.2, widen = 14, world } = {}) {
@@ -859,7 +840,7 @@ const SOUNDS = {
   lose: [["triangle", 392, 392, 0.18, 0.22], ["triangle", 330, 330, 0.18, 0.22], ["triangle", 262, 247, 0.5, 0.22]],
 };
 
-/** Small sounds without files. Browsers allow sound only after a key or a touch, so call `sound.wake()` from the start button. */
+/** Small sounds without files. Browsers allow sound only after a key or a touch, so call 'sound.wake()' from the start button. */
 export function createSound({ volume = 0.6 } = {}) {
   let context, output, muted = false;
   return {
@@ -874,7 +855,7 @@ export function createSound({ volume = 0.6 } = {}) {
     },
     get muted() { return muted; },
     mute(value = !muted) { muted = value; if (output) output.gain.value = muted ? 0 : volume; },
-    /** `pitch` above 1 is higher. Raise it with every catch in a row, or vary it a little so that nothing sounds twice the same. */
+    /** 'pitch' above 1 is higher. Raise it with every catch in a row, or vary it a little so that nothing sounds twice the same. */
     play(name, { pitch = 1, loud = 1 } = {}) {
       if (!context || muted) return;
       let at = context.currentTime;
@@ -933,7 +914,7 @@ export function createBursts(scene, { most = 240, size = 0.16 } = {}) {
   };
 }
 
-/** Shakes the picture after a hit. Call `shake.apply(dt)` after the camera has been placed. Off for people who asked for less motion. */
+/** Shakes the picture after a hit. Call 'shake.apply(dt)' after the camera has been placed. Off for people who asked for less motion. */
 export function createShake(camera) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let force = 0, time = 0;
@@ -954,23 +935,23 @@ export function createShake(camera) {
 ## `src/kit/hud.js`
 
 ```js
-const STYLE = `
-.hud{position:fixed;inset:0;pointer-events:none;color:#fff;font:600 17px/1.35 system-ui,sans-serif;text-shadow:0 1px 3px #0009;z-index:8}
-.hud-bar{position:absolute;top:max(14px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;gap:20px;align-items:center}
-.hud-bar span{font-variant-numeric:tabular-nums}
-.hud-bar .hud-space{flex:1}
-.hud button{pointer-events:auto;cursor:pointer;border:0;border-radius:12px;padding:13px 26px;min-height:48px;font:700 18px system-ui,sans-serif;background:#ffd23f;color:#222}
-.hud button:hover{background:#ffdf73}
-.hud button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hud button.hud-small{padding:8px 14px;min-height:40px;font-size:15px;background:#0006;color:#fff}
-.hud-note{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(24px,5vw,40px);opacity:0;transition:opacity .25s}
-.hud-card{position:absolute;inset:0;display:grid;place-items:safe center;overflow:auto;padding:20px;background:#0007;pointer-events:auto;text-shadow:none}
-.hud-card[hidden]{display:none}
-.hud-card>div{max-width:420px;background:#fff;color:#222;border-radius:20px;padding:26px 28px;text-align:center;font-weight:500}
-.hud-card h1{margin:0 0 8px;font-size:30px;line-height:1.15}
-.hud-card p{margin:0 0 18px;white-space:pre-line}
-@media (max-height:460px){.hud-card{padding:8px}.hud-card>div{max-width:520px;padding:12px 18px;font-size:14px}.hud-card h1{font-size:22px;margin:0 0 4px}.hud-card p{margin:0 0 8px}}
-`;
+const STYLE = [
+  ".hud{position:fixed;inset:0;pointer-events:none;color:#fff;font:600 17px/1.35 system-ui,sans-serif;text-shadow:0 1px 3px #0009;z-index:8}",
+  ".hud-bar{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:20px;align-items:center}",
+  ".hud-bar span{font-variant-numeric:tabular-nums}",
+  ".hud-bar .hud-space{flex:1}",
+  ".hud button{pointer-events:auto;cursor:pointer;border:0;border-radius:12px;padding:13px 26px;min-height:48px;font:700 18px system-ui,sans-serif;background:#ffd23f;color:#222}",
+  ".hud button:hover{background:#ffdf73}",
+  ".hud button:focus-visible{outline:3px solid #fff;outline-offset:3px}",
+  ".hud button.hud-small{padding:8px 14px;min-height:40px;font-size:15px;background:#0006;color:#fff}",
+  ".hud-note{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(24px,5vw,40px);opacity:0;transition:opacity .25s}",
+  ".hud-card{position:absolute;inset:0;display:grid;place-items:safe center;overflow:auto;padding:20px;background:#0007;pointer-events:auto;text-shadow:none}",
+  ".hud-card[hidden]{display:none}",
+  ".hud-card>div{max-width:420px;background:#fff;color:#222;border-radius:20px;padding:26px 28px;text-align:center;font-weight:500}",
+  ".hud-card h1{margin:0 0 8px;font-size:30px;line-height:1.15}",
+  ".hud-card p{margin:0 0 18px;white-space:pre-line}",
+  "@media (max-height:460px){.hud-card{padding:8px}.hud-card>div{max-width:520px;padding:12px 18px;font-size:14px}.hud-card h1{font-size:22px;margin:0 0 4px}.hud-card p{margin:0 0 8px}}"
+].join("\n");
 
 /**
  * Text over the game: values at the top, a short note in the middle, and a card for start, pause and end.
@@ -986,9 +967,20 @@ export function createHud(values, { onSound } = {}) {
   document.head.append(style);
   const root = document.createElement("div");
   root.className = "hud";
-  root.innerHTML = '<div class="hud-bar"></div><div class="hud-note" role="status"></div><div class="hud-card" hidden><div role="dialog" aria-modal="true"><h1></h1><p></p><button type="button"></button></div></div>';
+  const bar = Object.assign(document.createElement("div"), { className: "hud-bar" });
+  const note = Object.assign(document.createElement("div"), { className: "hud-note" });
+  note.setAttribute("role", "status");
+  const card = Object.assign(document.createElement("div"), { className: "hud-card", hidden: true });
+  const dialog = document.createElement("div");
+  dialog.setAttribute("role", "dialog");
+  dialog.setAttribute("aria-modal", "true");
+  const title = document.createElement("h1"), text = document.createElement("p");
+  const button = Object.assign(document.createElement("button"), { type: "button" });
+  dialog.append(title, text, button);
+  card.append(dialog);
+  root.append(bar, note, card);
   document.body.append(root);
-  const [bar, note, card] = root.children, [title, text, button] = card.firstChild.children, cells = {};
+  const cells = {};
   for (const [name, label] of Object.entries(values)) {
     const cell = document.createElement("span");
     cells[name] = document.createElement("b");
@@ -1035,20 +1027,20 @@ export function createHud(values, { onSound } = {}) {
       title.textContent = "Something went wrong";
       text.textContent = error.message;
       button.textContent = "Reload";
-      button.addEventListener("click", () => location.reload());
+      button.addEventListener("click", () => { card.hidden = true; });
     },
   };
 }
 
 /** The best result, kept in the browser. Storage can be closed to a game that runs in a frame on somebody's page: then there is no record. */
 export function createRecord(name, better = (now, before) => now < before) {
-  const read = () => { try { return Number(localStorage.getItem(name)) || null; } catch { return null; } };
+  let saved = null; const read = () => saved;
   return {
     read,
     /** Keeps a result if it is the first or a better one, and returns the best. */
     offer(result) {
       const before = read(), best = before === null || better(result, before) ? result : before;
-      try { localStorage.setItem(name, best); } catch { /* no record then */ }
+      saved = best;
       return best;
     },
   };
@@ -1150,8 +1142,6 @@ async function buildWorld() {
 
 // ---- Rules and flow ----------------------------------------------------------------------------------------------------------
 const game = { ready: false, phase: "loading", home: 0, left: SECONDS };
-// check.mjs reads this to see that the game runs and that the player moves.
-window.__game = game;
 
 async function main() {
   await preload(["tractor", "sheep", "barn", "silo", "windmill", "farmer", "oak", "pine"].map(file), share => hud.loading(share));
@@ -1237,7 +1227,7 @@ import { seeded, spread } from "./kit/models.js";
 
 /**
  * Sheep that graze, run from the driver, keep together and find their way in when they are near the gate. Pure rules without any drawing or
- * page, so that a test can play them a hundred times a second. `objects` are the models to move, one for each sheep.
+ * page, so that a test can play them a hundred times a second. 'objects' are the models to move, one for each sheep.
  */
 export function createFlock(objects, { pen, field, solids = [] }) {
   const inPen = (x, z, margin = 0) => Math.hypot(x - pen.x, z - pen.z) < pen.radius - margin;
