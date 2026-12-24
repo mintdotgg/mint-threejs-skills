@@ -18,6 +18,17 @@ has GLB files with direct download URLs listed in
 
 For a character that moves, take one of [five CC0 characters with a skeleton and 20 motions](https://github.com/mintdotgg/free-animated-3d-characters) and its third-person controller for three.js ([demo](https://mintdotgg.github.io/free-animated-3d-characters/)).
 
+## Claude Plugin (`plugins/mint-threejs`)
+
+For Claude, Claude Code, and Cowork, [`plugins/mint-threejs`](plugins/mint-threejs) bundles three skills (`threejs-game`, `threejs-website`, `free-3d-models`), a tested Vite + Three.js starter kit for desktop and mobile, and the no-account `mint-free-models` connector (`https://mcp.mint.gg/mcp/library`, 700+ human-made/scanned CC0 models from Poly Haven, Kenney, Quaternius, and the Smithsonian).
+
+- Play four small demos built with the kit: [mintdotgg.github.io/mint-threejs-skills](https://mintdotgg.github.io/mint-threejs-skills/)
+- Install in Claude Code:
+
+```text
+/plugin install mint-threejs --marketplace mintdotgg/mint-threejs-skills
+```
+
 ## Get Started
 
 ### 1. Install the skills and connect Mint MCP

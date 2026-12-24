@@ -1,0 +1,30 @@
+{
+  "name": "mint-threejs",
+  "displayName": "Three.js Games and 3D Sites by Mint",
+  "version": "1.0.0",
+  "description": "Build three.js games and 3D websites with real models instead of boxes. A tested starter kit for light, sizes, controls, cameras, touch and sound, and a search over 700 free CC0 models that people made or scanned.",
+  "author": {
+    "name": "Mint",
+    "url": "https://mint.gg"
+  },
+  "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-threejs",
+  "repository": "https://github.com/mintdotgg/mint-threejs-skills",
+  "license": "MIT",
+  "keywords": [
+    "threejs",
+    "three.js",
+    "3d",
+    "game",
+    "webgl",
+    "glb",
+    "react-three-fiber",
+    "3d-models",
+    "low-poly",
+    "game-development",
+    "product-viewer",
+    "blender",
+    "unity",
+    "godot"
+  ],
+  "privacyPolicyUrl": "https://docs.mint.gg/privacy"
+}
