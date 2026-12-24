@@ -1,7 +1,7 @@
 {
   "name": "mint-threejs",
   "displayName": "Three.js Games and 3D Sites by Mint",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Build three.js games and 3D websites with real models instead of boxes. A tested starter kit for light, sizes, controls, cameras, touch and sound, and a search over 700 free CC0 models that people made or scanned.",
   "author": {
     "name": "FKR Inc",
