@@ -2,8 +2,6 @@
 
 Ask Claude for a three.js game and you often get cubes on a gray plane. With this plugin it builds with real models in their real size, good light, tested controls and sound, on a computer and on a phone.
 
-![A delivery truck full of parcels drives through a small low-poly town, with a map and a glowing circle where the next parcel goes](images/parcel-dash.jpg)
-
 Claude wrote this game with the plugin from these words: "Make me a browser game where I drive a delivery van through a small town and bring parcels to houses before the time runs out. It should look nice and work on my phone too." [Play it, and three more, in your browser](https://mintdotgg.github.io/mint-threejs-skills/).
 
 ## What you can ask for
@@ -13,10 +11,6 @@ Claude wrote this game with the plugin from these words: "Make me a browser game
 - "Put this GLB on my product page, with three colors to choose from."
 - "My three.js models are black and the wrong size. Fix it."
 - "Find free low-poly trees and a barn for my scene."
-
-![A tractor drives towards a flock of sheep, with a barn, a windmill and trees behind](images/sheep-rush.jpg)
-
-*Sheep Rush, the starter kit included in the plugin.*
 
 ## What is inside
 
