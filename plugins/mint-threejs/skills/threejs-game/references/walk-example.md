@@ -1,3 +1,8 @@
+# Walk Example (`main.js` for a figure on foot)
+
+Complete `src/main.js` replacement for the `starters/threejs-game/` starter, demonstrating `createWorld`, `createWalker`, and `followCamera`.
+
+```js
 // Chest Hunt: a second complete game, for a figure on foot instead of a car. To try it, copy it over src/main.js and name these
 // files in models.json: low-poly-knight-character (knight), medieval-fantasy-inn (inn), medieval-blacksmith-shop (smithy),
 // medieval-bell-tower (tower), fantasy-treasure-chest (chest), low-poly-round-pine-tree (pine).
@@ -103,3 +108,4 @@ async function main() {
 }
 
 main().catch(error => { console.error(error); hud.fail(error); });
+```

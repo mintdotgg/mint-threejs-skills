@@ -5,8 +5,8 @@ description: Puts 3D on web pages with three.js or React Three Fiber - product v
 
 # 3D on a web page
 
-On a page the 3D part is a guest: the page must load, scroll and be readable without it. `kit/showcase.js` beside this file does that for the most common case, one model that people
-turn. Copy it into the project and use it for product pages, galleries and hero areas.
+On a page the 3D part is a guest: the page must load, scroll and be readable without it. `starters/threejs-website/kit/showcase.js` in `https://github.com/mintdotgg/mint-threejs-skills` (`git clone --depth 1`) does that for the most common case, one model that people
+turn. Copy `starters/threejs-website/kit/` into the project and use it for product pages, galleries and hero areas.
 
 ```html
 <div id="chair" style="aspect-ratio: 4/3"><img src="chair.webp" alt="Green armchair" style="width: 100%; height: 100%; object-fit: contain" /></div>
@@ -33,7 +33,7 @@ until somebody takes hold of it (not for people who asked for less motion), leav
 3. **Make it light.** Aim at 1 to 3 MB and 100,000 triangles for a product, textures of 2048 pixels at most. `npx @gltf-transform/cli optimize in.glb out.glb --texture-compress webp` does most
    of it. That command adds Meshopt compression: then pass `loader: new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)` (`three/addons/libs/meshopt_decoder.module.js`), or add
    `--compress false`.
-4. **Put a picture first.** `chair.snapshot()` gives the start view as a WebP data URL (`kit/check-page.mjs` saves it as `poster.webp` when the page sets `window.__showcase = chair`). It
+4. **Put a picture first.** `chair.snapshot()` gives the start view as a WebP data URL (`starters/threejs-website/kit/check-page.mjs` saves it as `poster.webp` when the page sets `window.__showcase = chair`). It
    lies exactly behind the model only if the element has the same shape on every screen, so give it an `aspect-ratio`.
 5. **Build it** with the kit, or with the project's own stack.
 6. **Check it.** `node check-page.mjs http://localhost:4173/ --on "#chair"` opens the built page as a computer and as a phone, scrolls past the model with the wheel and with a finger, turns
@@ -66,7 +66,7 @@ light with `Lightformer`, as above, or keep an HDR file in the project.
 ## Color and parts
 
 - One plain material for the part: `chair.paint("Fabric", "#8a2f2f")` by its name in the file (`chair.materials` lists them). It multiplies, so it suits light or gray textures.
-- A dark or colored texture, or one material for fabric and wood together: `kit/recolor.js`. `createDye(chair.material("Fabric"), { keep: ["#411807"] })` gives the texture a new color with
+- A dark or colored texture, or one material for fabric and wood together: `starters/threejs-website/kit/recolor.js`. `createDye(chair.material("Fabric"), { keep: ["#411807"] })` gives the texture a new color with
   its old light and shade and leaves alone what looks like the colors in `keep`. Print `createDye(...).colors` first: it lists what is in the texture, and the wood is one of them. Prepare the colors in `requestIdleCallback`, so that a press answers at once. Look at every color.
 - A color made by code is close, not exact. For a shop say so, or use textures photographed or made for each color.
 - Offer real choices only, as buttons with a name, not as a free color field.
@@ -91,8 +91,8 @@ light with `Lightformer`, as above, or keep an HDR file in the project.
 
 ## In Claude's chat
 
-The page becomes an artifact, one HTML file that may not fetch files. Make a Vite project (`package.json` and `vite.config.js` of the starter in the skill `threejs-game` will do), put the model into
-`public/models`, copy `single.mjs` from that starter and run `node single.mjs`. It writes `dist/single.html`: your code as readable text, three.js from cdn.jsdelivr.net, the model inside, and
+The page becomes an artifact, one HTML file that may not fetch files. Make a Vite project (`package.json`, `vite.config.js`, and `single.mjs` from `starters/threejs-game/` in `https://github.com/mintdotgg/mint-threejs-skills` will do), put the model into
+`public/models` and run `node single.mjs`. It writes `dist/single.html`: your code as readable text, three.js from cdn.jsdelivr.net, the model inside, and
 `showcase.js` finds it there by its file name. The user's own GLB is among the uploads. Pictures: small ones as data URLs in the HTML. Publish that file, and for a change edit the source and run it again.
 
 ## Before you hand over

@@ -5,7 +5,7 @@ description: Builds, extends and repairs playable three.js browser games with re
 
 # Three.js game
 
-The folder `starter/` beside this file is a complete small game, Sheep Rush, on a kit of small modules, tested on a computer and a phone. **Start from it, also when the game shall look
+The starter `starters/threejs-game/` in `https://github.com/mintdotgg/mint-threejs-skills` is a complete small game, Sheep Rush, on a kit of small modules, tested on a computer and a phone. **Start from it, also when the game shall look
 quite different.** One command copies it, and then light, true sizes, controls, touch, sound, start, pause and end are done: the things at which most three.js games fail.
 
 **Take real models for what the player looks at.** They save you the modelling, show more than shapes made in code, and look like one family. These stand ready, all low-poly and CC0 (the connector
@@ -31,7 +31,8 @@ There is no sailing ship, no ordinary house or road, and there are no rocks, coi
 ## In the chat: the game as an artifact
 
 ```bash
-cp -r <this skill>/starter game && git clone --depth 1 https://github.com/mintdotgg/free-low-poly-models low-poly   # 272 files, 33 MB
+git clone --depth 1 https://github.com/mintdotgg/mint-threejs-skills mint-kit && cp -r mint-kit/starters/threejs-game game
+git clone --depth 1 https://github.com/mintdotgg/free-low-poly-models low-poly   # 272 files, 33 MB
 cd game && npm install                          # then change models.json and src/
 npm run models -- --from ../low-poly            # mint.gg itself is usually blocked here, GitHub is not
 npm run single                                  # writes dist/single.html
@@ -53,7 +54,7 @@ file. Keep in `models.json` only what the game uses, 1 to 4 MB in all. Is even G
 
 1. **Decide, in five lines, and tell the user:** what the player does all the time, the goal, what presses them (time, enemies, falling), how it ends, the camera. Ask only
    when you cannot choose sensibly. A small game that is finished beats a large one that is not.
-2. **Set up.** New project: copy `starter/` as a whole, run `npm install`, `npm run models`, `npm run dev` (in the chat as above). Give it its own name: `title` and the background color in
+2. **Set up.** New project: clone `https://github.com/mintdotgg/mint-threejs-skills` (`git clone --depth 1`), copy `starters/threejs-game/` as a whole, run `npm install`, `npm run models`, `npm run dev` (in the chat as above). Give it its own name: `title` and the background color in
    `index.html`, `name` in `package.json`, `sky` in `main.js`. Existing project: keep its structure and copy only the files of
    `src/kit/` that you need. They depend on `three` and on nothing else. In React Three Fiber use its own ways for canvas, loop and loading, and take from the kit
    `walker.js`, `car.js`, `input.js`, `shapes.js` and `feel.js`.
@@ -81,7 +82,7 @@ file. Keep in `models.json` only what the game uses, 1 to 4 MB in all. Is even G
 | `check.mjs` | Plays the game in a real browser as computer and phone, reports errors, shows both ends, takes pictures |
 | `single.mjs` | Makes the game one HTML file, for an artifact or an attachment |
 
-`references/walk-example.js` is a second complete game, for a figure on foot. `references/recipes.md` has the core of other kinds: racing, driving with errands, platforms, top-down shooting,
+`references/walk-example.md` is a second complete game, for a figure on foot. `references/recipes.md` has the core of other kinds: racing, driving with errands, platforms, top-down shooting,
 runners, tower defense, first person, physics puzzles, how to find out whether a level can be won, and how to put a game into an existing page. Read what you need.
 
 ## Rules that keep a game right

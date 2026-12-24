@@ -25,7 +25,7 @@ commercial work, no credit required. None of them is AI-generated. No account is
 ## Use
 
 - Download the file of `glbUrl` into the project and load it from there. Do not link to it from a published page: the project should not depend on somebody else's server.
-- Keep a list with `file`, `name`, `madeBy`, `license`, `page` and `url` (`models.json` in the starter of the skill `threejs-game`, whose `get-models.mjs` also downloads them).
+- Keep a list with `file`, `name`, `madeBy`, `license`, `page` and `url` (`models.json` in `starters/threejs-game/` of `mintdotgg/mint-threejs-skills`, whose `get-models.mjs` also downloads them).
 - **Set the size.** `dimensionsMeters` is the file's own size (x, y, z). Many are scaled to 1.9 m on their longest side, a cookie as well as a barn. Factor = real size divided by file size.
 - **Set it on the floor.** The origin is often in the middle. Raise it by half its height, or by the lowest point of its bounding box.
 - **mint.gg blocked?** In Claude's chat and in Cowork commands usually reach GitHub, but not mint.gg. `git clone --depth 1 https://github.com/mintdotgg/free-low-poly-models` brings the 272
