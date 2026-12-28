@@ -23,15 +23,27 @@ For a character that moves, take one of [five CC0 characters with a skeleton and
 For Claude, Claude Code, and Cowork, [`plugins/mint-threejs`](plugins/mint-threejs) bundles three skills (`threejs-game`, `threejs-website`, `free-3d-models`), a tested Vite + Three.js starter kit for desktop and mobile, and the no-account `mint-free-models` connector (`https://mcp.mint.gg/mcp/library`, 700+ human-made/scanned CC0 models from Poly Haven, Kenney, Quaternius, and the Smithsonian).
 
 - Play four small demos built with the kit: [mintdotgg.github.io/mint-threejs-skills](https://mintdotgg.github.io/mint-threejs-skills/)
-- Install in Claude Code:
+
+### Find a free GLB in Claude Code
+
+Run these commands one at a time in Claude Code. The first adds this repository as a plugin marketplace. The second installs the Three.js plugin, including the free library connector.
 
 ```text
-/plugin install mint-threejs --marketplace mintdotgg/mint-threejs-skills
+/plugin marketplace add mintdotgg/mint-threejs-skills
+/plugin install mint-threejs@mint-threejs-skills
 ```
+
+Start a new session or run `/reload-plugins`. Try this first request.
+
+> Search the free library for a low-poly pine tree for my Three.js scene. Show a preview and the GLB link. If the closest match is a different tree, tell me which one.
+
+The connector uses `search_free_3d_models` to find existing assets and `show_free_3d_model` to preview a result by slug. This workflow needs no Mint account, API key, or Credits. If you only need existing models, you can stop here.
 
 ## Get Started
 
 ### 1. Install the skills and connect Mint MCP
+
+For custom 3D generation, use the setup below. Generating new assets requires a Mint account and paid Credits.
 
 From your project root, run one command. It installs Mint Three.js Skills,
 adds Mint MCP for 3D asset generation, and sets up Codex, Claude Code, and
