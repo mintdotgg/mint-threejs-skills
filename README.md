@@ -43,11 +43,17 @@ The connector uses `search_free_3d_models` to find existing assets and `show_fre
 
 ### 1. Install the skills and connect Mint MCP
 
-For custom 3D generation, use the setup below. Generating new assets requires a Mint account and paid Credits.
+Mint's main MCP server (`https://mcp.mint.gg/mcp`) includes three zero-Credit tools that work immediately without signing in: `search_free_3d_models` (9,000+ free CC0 GLB models), `show_free_3d_model` (interactive 3D preview), and `make_simple_3d_model` (250 customizable game and printable GLB/STL/3MF parts such as gears, boxes, stands, and nameplates). For scripts and code without MCP, query `https://mint.gg/free-3d-models/search.json?q=pine+tree` with no API key. Sign in with OAuth on the same server only when you want custom AI-generated 3D models (`start_modeler_generation`, paid Credits; Low builds use up to 2,000 Credits; Credit Packs start at $5).
 
-From your project root, run one command. It installs Mint Three.js Skills,
-adds Mint MCP for 3D asset generation, and sets up Codex, Claude Code, and
-Cursor together. Requires Node.js 22.20 or later.
+To add Mint MCP directly in Claude Code:
+
+```bash
+claude mcp add --transport http mint https://mcp.mint.gg/mcp
+```
+
+Or run one command from your project root to install Mint Three.js Skills and connect Mint MCP across Codex, Claude Code, and Cursor together.
+
+Requires Node.js 22.20 or later:
 
 ```bash
 npx https://github.com/mintdotgg/mint-agent-skills/releases/download/v0.2.0/mintgg-setup-0.2.0.tgz
@@ -62,7 +68,7 @@ To install only the skills, for any coding agent:
 npx skills add mintdotgg/mint-threejs-skills
 ```
 
-Then connect Mint MCP from [mcp.mint.gg](https://mcp.mint.gg/).
+Then connect Mint MCP from [mcp.mint.gg](https://mcp.mint.gg/?utm_source=github&utm_medium=referral&utm_campaign=threejs_skills#install).
 
 ### 2. Sign in to Mint
 
@@ -114,6 +120,6 @@ generalized beyond games and designed specifically for use with Mint MCP as its
 - [Best 3D Tools by Task](https://mint.gg/best-3d-tools) & [Game-Ready Assets Checklist](https://mint.gg/game-ready-assets) — polycount, scale, PBR, and export budgets for Three.js, Unity, Unreal Engine, and Blender
 - [Text to 3D API](https://mint.gg/text-to-3d-api) & [Image to 3D API](https://mint.gg/image-to-3d-api) — programmatic GLB generation via REST (Mint account + paid Credits; Low builds use up to 2,000 Credits; Credit Packs from $5)
 - [free GLB models](https://mint.gg/free-glb-models) · [free CC0 3D models](https://mint.gg/free-cc0-3d-models) · [low poly 3D models](https://mint.gg/free-low-poly-3d-models) · [Free Three.js CC0 3D Models](https://mint.gg/free-3d-models/for/three-js) · [Blender](https://mint.gg/free-3d-models/for/blender) · [Free STL 3D Models](https://mint.gg/free-3d-models/format/stl) — 9,251 public-domain 3D models (8,529 Mint originals + 722 external CC0 GLB imports; `GLB` on every model page; direct `FBX`, `OBJ+MTL`, `STL` & `USDZ` on eligible Mint originals, no account)
-- Mint [3D MCP server](https://mint.gg/3d-mcp-server) & [Mint MCP Setup Guides](https://docs.mint.gg/integrations/mcp) — connect `https://mcp.mint.gg/mcp` from Claude Code, Codex, Cursor, ChatGPT, VS Code, or Gemini/Antigravity (Mint account + paid Credits; Low builds use up to 2,000 Credits; Credit Packs from $5)
+- Mint [3D MCP server](https://mint.gg/3d-mcp-server?utm_source=github&utm_medium=referral&utm_campaign=threejs_skills) & [Mint MCP Setup Guides](https://docs.mint.gg/integrations/mcp) — connect `https://mcp.mint.gg/mcp` from Claude Code, Codex, Cursor, ChatGPT, VS Code, or Gemini/Antigravity (3 zero-Credit tools work without signing in: `search_free_3d_models`, `show_free_3d_model`, `make_simple_3d_model`; custom AI generation uses a Mint account + paid Credits, Low builds up to 2,000 Credits, Credit Packs from $5)
 - [Generate with Mint Chat](https://mint.gg/chat) (Mint account + paid Credits; Low builds use up to 2,000 Credits; Credit Packs from $5) & [No-Subscription Credit Packs from $5](https://mint.gg/packs) (never expire)
 - [Three.js 3D Prompt Templates](https://mint.gg/prompts/threejs-web-hero-3d-prompts) & [AI 3D Prompt Library (1,800 Prompts)](https://mint.gg/prompts) — free Basic prompt templates, 600 Premium PBR blueprints, and Mint's [Text-to-3D Prompt Guide](https://mint.gg/guides/3d-model-prompt-guide)
