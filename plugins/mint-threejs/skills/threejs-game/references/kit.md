@@ -1166,7 +1166,7 @@ async function main() {
     sound.play(won ? "win" : "lose");
     const took = Math.ceil(SECONDS - game.left);
     await hud.card(won
-      ? { title: "All home!", text: "You needed " + (took) + " seconds.\\nBest so far: " + (record.offer(took)) + " seconds.", button: "Play again" }
+      ? { title: "All home!", text: "You needed " + (took) + " seconds.\nBest so far: " + (record.offer(took)) + " seconds.", button: "Play again" }
       : { title: "Time is up", text: (game.home) + " of " + (FLOCK) + " sheep are in the pen.", button: "Try again" });
     begin();
   }
@@ -1210,7 +1210,7 @@ async function main() {
   game.phase = "start";
   await hud.card({
     title: "Sheep Rush",
-    text: "Drive around the flock and push all " + (FLOCK) + " sheep into the pen. You have " + (SECONDS) + " seconds.\\n" + (input.touch ? "Hold your thumb down and push where you want to go." : "Arrow keys or WASD to drive."),
+    text: "Drive around the flock and push all " + (FLOCK) + " sheep into the pen. You have " + (SECONDS) + " seconds.\n" + (input.touch ? "Hold your thumb down and push where you want to go." : "Arrow keys or WASD to drive."),
     button: "Play",
   });
   sound.wake();

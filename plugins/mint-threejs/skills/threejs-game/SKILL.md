@@ -1,6 +1,6 @@
 ---
 name: threejs-game
-description: Builds, extends and repairs playable three.js browser games with real 3D models, tested controls, cameras, touch input and sound. Use when someone wants a 3D game or game-like scene in the browser (driving, walking, platforms, collecting, racing, shooting, herding, tower defense, runners), also as an artifact to play in the chat, or when their three.js game shows black or wrongly sized models, jitter, falling through the floor, poor phone controls or low frame rates.
+description: 3D browser game development with three.js and WebGL - builds, extends and repairs playable JavaScript games with real 3D models, tested controls, cameras, touch input and sound. Use when someone wants a 3D game or game-like scene in the browser (driving, walking, platforms, collecting, racing, shooting, herding, tower defense, runners), also as an artifact to play in the chat, or when their three.js game shows black or wrongly sized models, jitter, falling through the floor, poor phone controls or low frame rates.
 ---
 
 # Three.js game

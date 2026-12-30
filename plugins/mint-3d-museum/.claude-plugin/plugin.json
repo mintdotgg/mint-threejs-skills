@@ -1,0 +1,14 @@
+{
+  "name": "mint-3d-museum",
+  "displayName": "3D Museum: Dinosaurs, Fossils, Art and Inventions by Mint",
+  "version": "1.0.0",
+  "description": "Look at real museum objects in 3D, right in the chat: dinosaur fossils, skulls, statues, inventions and clothes, scanned by the Smithsonian. Turn Amelia Earhart's flight suit, Charlie Parker's saxophone or a Triceratops around while Claude tells its story from the museum's own record. For curious people and for teachers: tours, riddles, and history, science and art lessons with worksheets. Free, no account needed. Not affiliated with the Smithsonian.",
+  "author": {
+    "name": "FKR Inc",
+    "url": "https://mint.gg"
+  },
+  "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-3d-museum",
+  "repository": "https://github.com/mintdotgg/mint-threejs-skills",
+  "license": "MIT",
+  "keywords": ["museum", "dinosaurs", "fossils", "history", "science", "art", "education", "lesson-plans", "3d", "smithsonian-open-access"]
+}

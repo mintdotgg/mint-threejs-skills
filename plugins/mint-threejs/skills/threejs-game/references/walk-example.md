@@ -101,7 +101,7 @@ async function main() {
   Object.assign(game, { ready: true, phase: "start" });
   await hud.card({
     title: "Chest Hunt", button: "Play",
-    text: "Find " + (chests.length) + " chests in the village.\\n" + (input.touch ? "Left thumb to walk, right thumb to look around." : "WASD to walk, drag the mouse to look around, Space to jump, Shift to run."),
+    text: "Find " + (chests.length) + " chests in the village.\n" + (input.touch ? "Left thumb to walk, right thumb to look around." : "WASD to walk, drag the mouse to look around, Space to jump, Shift to run."),
   });
   sound.wake();
   begin();

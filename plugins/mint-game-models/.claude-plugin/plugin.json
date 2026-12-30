@@ -1,0 +1,14 @@
+{
+  "name": "mint-game-models",
+  "displayName": "3D Models for Roblox, Unity, Unreal and Godot by Mint",
+  "version": "1.0.0",
+  "description": "Fill your own game with free 3D models and game assets instead of grey boxes: trees, cars, furniture, animals, 3D characters that walk, castles and food, low-poly or realistic. Claude finds them among nearly 2,000 CC0 models that people made or scanned and helps you put them into Roblox Studio, Unity, Unreal Engine, Godot or Blender in their real size, standing on the ground. No account needed.",
+  "author": {
+    "name": "FKR Inc",
+    "url": "https://mint.gg"
+  },
+  "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-game-models",
+  "repository": "https://github.com/mintdotgg/mint-threejs-skills",
+  "license": "MIT",
+  "keywords": ["3d-models", "game-assets", "roblox", "unity", "godot", "unreal-engine", "blender", "low-poly", "cc0", "glb"]
+}

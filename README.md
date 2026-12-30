@@ -39,6 +39,14 @@ Start a new session or run `/reload-plugins`. Try this first request.
 
 The connector uses `search_free_3d_models` to find existing assets and `show_free_3d_model` to preview a result by slug. This workflow needs no Mint account, API key, or Credits. If you only need existing models, you can stop here.
 
+## More Plugins for Claude in This Repository
+
+Each works alone, in Claude Code and in the Claude apps, and needs no Mint account, API key or Credits.
+
+- [3D models for games](plugins/mint-game-models): puts free CC0 models into Unity, Unreal Engine, Godot, Roblox Studio or Blender, in their real size and standing on the ground. `/plugin install mint-game-models --marketplace mintdotgg/mint-threejs-skills`
+- [Vocabulary trainer](plugins/mint-vocabulary-trainer): learn words in any language with 280 everyday objects that you can turn in the chat. `/plugin install mint-vocabulary-trainer --marketplace mintdotgg/mint-threejs-skills`
+- [3D museum](plugins/mint-3d-museum): 98 fossils, statues, inventions and clothes, scanned by the Smithsonian, with their stories, tours and lesson plans. `/plugin install mint-3d-museum --marketplace mintdotgg/mint-threejs-skills`
+
 ## Get Started
 
 ### 1. Install the skills and connect Mint MCP

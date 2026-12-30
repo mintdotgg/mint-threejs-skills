@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Free Three.js games, 3D websites, and CC0 model library plugins by Mint.",
-    "version": "1.0.5"
+    "version": "1.0.6"
   },
   "plugins": [
     {
       "name": "mint-threejs",
       "source": "./plugins/mint-threejs",
-      "description": "Build three.js games and 3D websites with real models instead of boxes. A tested starter kit for light, sizes, controls, cameras, touch and sound, and a search over 700 free CC0 models that people made or scanned.",
-      "version": "1.0.5",
+      "description": "Make your own 3D game and play it in the browser: racing, platformer, tower defense, shooter. Claude builds it with three.js and WebGL from a tested kit (light, controls, cameras, touch, sound) and a search over 700 free CC0 models, low-poly or realistic, that people made or scanned. Also for 3D websites and product viewers.",
+      "version": "1.0.6",
       "author": {
         "name": "FKR Inc",
         "url": "https://mint.gg"
@@ -36,6 +36,81 @@
         "blender",
         "unity",
         "godot"
+      ]
+    },
+    {
+      "name": "mint-game-models",
+      "source": "./plugins/mint-game-models",
+      "description": "Fill your own game with free 3D models and game assets instead of grey boxes: trees, cars, furniture, animals, 3D characters that walk, castles and food, low-poly or realistic. Claude finds them among nearly 2,000 CC0 models that people made or scanned and helps you put them into Roblox Studio, Unity, Unreal Engine, Godot or Blender in their real size, standing on the ground. No account needed.",
+      "version": "1.0.0",
+      "author": {
+        "name": "FKR Inc",
+        "url": "https://mint.gg"
+      },
+      "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-game-models",
+      "repository": "https://github.com/mintdotgg/mint-threejs-skills",
+      "license": "MIT",
+      "keywords": [
+        "3d-models",
+        "game-assets",
+        "roblox",
+        "unity",
+        "godot",
+        "unreal-engine",
+        "blender",
+        "low-poly",
+        "cc0",
+        "glb"
+      ]
+    },
+    {
+      "name": "mint-vocabulary-trainer",
+      "source": "./plugins/mint-vocabulary-trainer",
+      "description": "Learn a language with things you can see and turn. Claude shows an apple, a hammer or a fox in 3D in the chat, teaches you its name in English, Spanish, French, German, Japanese or any other language, and asks you again later. Language learning in rounds of five words, with games, tests and corrections, for beginners, travelers, children and exams. 280 everyday objects, free, no account needed.",
+      "version": "1.0.0",
+      "author": {
+        "name": "FKR Inc",
+        "url": "https://mint.gg"
+      },
+      "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-vocabulary-trainer",
+      "repository": "https://github.com/mintdotgg/mint-threejs-skills",
+      "license": "MIT",
+      "keywords": [
+        "vocabulary",
+        "language-learning",
+        "learn-english",
+        "learn-spanish",
+        "flashcards",
+        "education",
+        "kids",
+        "esl",
+        "3d",
+        "games"
+      ]
+    },
+    {
+      "name": "mint-3d-museum",
+      "source": "./plugins/mint-3d-museum",
+      "description": "Look at real museum objects in 3D, right in the chat: dinosaur fossils, skulls, statues, inventions and clothes, scanned by the Smithsonian. Turn Amelia Earhart's flight suit, Charlie Parker's saxophone or a Triceratops around while Claude tells its story from the museum's own record. For curious people and for teachers: tours, riddles, and history, science and art lessons with worksheets. Free, no account needed. Not affiliated with the Smithsonian.",
+      "version": "1.0.0",
+      "author": {
+        "name": "FKR Inc",
+        "url": "https://mint.gg"
+      },
+      "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-3d-museum",
+      "repository": "https://github.com/mintdotgg/mint-threejs-skills",
+      "license": "MIT",
+      "keywords": [
+        "museum",
+        "dinosaurs",
+        "fossils",
+        "history",
+        "science",
+        "art",
+        "education",
+        "lesson-plans",
+        "3d",
+        "smithsonian-open-access"
       ]
     }
   ]
