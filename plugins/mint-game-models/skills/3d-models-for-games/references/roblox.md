@@ -140,4 +140,4 @@ for _, part in ipairs(model:GetDescendants()) do
 end
 ```
 
-- **In a Rojo project** what you import lives in the place, not in the project folder. To keep it there, the user right-clicks the model in the **Explorer**, **Save to File**, and puts the `.rbxm` into a folder that `default.project.json` names. `rojo build` then takes it along; the live sync cannot set meshes.
+- **In a Rojo project** what you import lives in the place, not in the project folder. To keep it there, the user right-clicks the model in the **Explorer**, **Save to File**, and puts the `.rbxm` into a folder that `default.project.json` names. Rojo's build then takes it along; the live sync cannot set meshes.

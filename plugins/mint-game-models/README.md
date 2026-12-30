@@ -2,11 +2,7 @@
 
 Tell Claude what your game needs, and it finds real 3D models for it, prepares your project so that they stand in it in their real size with colliders, and tells you what is left to click. For Roblox Studio, Unity, Godot 4, Unreal Engine 5 and Blender. No account, no API key and no payment.
 
-In the Claude apps open **Plugins** and search for "Mint". If the plugin's page does not say **Connected** under **Connectors** after you have added it, press **Connect** there once. In Claude Code:
-
-```
-/plugin install mint-game-models --marketplace mintdotgg/mint-threejs-skills
-```
+In the Claude apps open **Plugins** and search for "Mint". If the plugin's page does not say **Connected** under **Connectors** after you have added it, press **Connect** there once. In Claude Code it stands in the marketplace `mintdotgg/mint-threejs-skills`.
 
 ## Ask for it
 

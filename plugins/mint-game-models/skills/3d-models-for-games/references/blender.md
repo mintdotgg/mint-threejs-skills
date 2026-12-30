@@ -1,7 +1,7 @@
 # Blender
 
 ```python
-# in the Scripting tab, or: blender scene.blend --background --python this.py
+# for Blender's Scripting tab
 import bpy, os
 from math import radians
 from mathutils import Vector

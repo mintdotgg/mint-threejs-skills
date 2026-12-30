@@ -2,11 +2,7 @@
 
 Ask Claude for a dire wolf, and its skull turns in front of you in the chat. 98 real objects from the Smithsonian's museums, scanned in 3D, with the stories that the museum's own records tell. No account, no API key and no payment.
 
-In the Claude apps open **Plugins** and search for "Mint". If the plugin's page does not say **Connected** under **Connectors** after you have added it, press **Connect** there once. In Claude Code:
-
-```
-/plugin install mint-3d-museum --marketplace mintdotgg/mint-threejs-skills
-```
+In the Claude apps open **Plugins** and search for "Mint". If the plugin's page does not say **Connected** under **Connectors** after you have added it, press **Connect** there once. In Claude Code it stands in the marketplace `mintdotgg/mint-threejs-skills`.
 
 ## Ask for it
 

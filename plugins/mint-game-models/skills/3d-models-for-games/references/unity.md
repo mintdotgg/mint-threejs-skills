@@ -1,6 +1,6 @@
 # Unity
 
-Unity reads GLB files through its own package **glTFast** (`com.unity.cloud.gltfast` in `Packages/manifest.json`). It works with URP, HDRP and the built-in pipeline. Many projects have it already. If it is missing, tell the user where Unity offers it: **Window**, **Package Management** (Unity 6.1 and later; before that directly under **Window**), **Package Manager**, **+**, by that name.
+Unity reads GLB files through its own package **glTFast** (`com.unity.cloud.gltfast`). It works with URP, HDRP and the built-in pipeline. Many projects have it already. If it is missing, tell the user where Unity offers it: **Window**, **Package Management** (Unity 6.1 and later; before that directly under **Window**), **Package Manager**, **+**, by that name.
 
 Save the copies under `Assets/Models/`. One unit is one meter, and they look along +Z like everything in Unity.
 

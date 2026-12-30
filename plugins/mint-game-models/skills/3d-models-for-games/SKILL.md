@@ -15,7 +15,7 @@ There are nearly 2,000 models, and two places to look. The connector `mint-free-
 
 It has PNG or JPEG textures, its size in meters, and it stands on the ground with its root at the middle of its feet: place 0, turn 0, scale 1. So it is enough to move, turn or scale the root. It looks along +Z. (`sizeNote` in a search result speaks of the other file. The copy needs no scaling.)
 
-The same address with `.json` tells about one copy: `meters` (width, height, depth), `sizeFrom` (the maker's or the museum's measure, or our estimate for such an object), `triangles`, `rootName`, and `parts` with the color, size and middle of each. `references/models.md` lists size and triangles of all copies, so you can choose by size without a download; search in it, do not read it whole.
+The same address with `.json` tells about one copy: `meters` (width, height, depth), `sizeFrom` (the maker's or the museum's measure, or our estimate for such an object), `triangles`, `rootName`, and `parts` with the color, size and middle of each. `references/models.md` lists size and triangles of all copies, so you can choose by size without opening one; search in it, do not read it whole.
 
 ## The way there
 
@@ -34,7 +34,7 @@ The same address with `.json` tells about one copy: `meters` (width, height, dep
 3. **Search the connector for each with one or two plain words:** "pine tree", "race car", "leather sofa", and for the theme itself ("space", "pirate", "medieval"), which finds things whose names you would not guess. Several searches can run side by side. **What it does not have by name, look up in `references/models.md`,** with two or three neighbors in one go: `fridge|refrigerator|freezer`. For low-poly scenes look there in any case, most of it is only in that list. `match: "named"` means that the word is in the name, so read the name: "log" also finds a log flume boat. `related` is only near it: try another word (couch, sofa; lorry, truck) before you take it.
 4. **Keep to one style.** Pass `style: "low-poly"` (Kenney, Quaternius) or `"realistic"` (Poly Haven, Smithsonian). Mixed styles look like a mistake.
 5. **Look at `previewImageUrl` before you choose.** A name can promise more than the model. The objects of the list have `pictureUrl` in their `.json`. You can open both as they are. Two things are better in the copies than in the pictures: Kenney's ten low-poly trees have the colors of real trees instead of turquoise and pink, and glass and flames of lamps, lanterns and clocks are clear instead of black.
-6. **Save the copies into the project** under their own names. Write every address out in one plain download command, so that the user can read what is fetched. Note in one file (`MODELS.md` beside them) the name, the maker, "CC0 1.0" and the `pageUrl` of each.
+6. **Save the copies into the project** under their own names. Note in one file (`MODELS.md` beside them) the name, the maker, "CC0 1.0" and the `pageUrl` of each.
 7. **Place them.** Give each its own turn, and trees a slightly different size (0.85 to 1.15), so that copies do not show. Leave paths and doors free. If something stood there as a grey box, take the box out of the way without deleting it (switch it off, or in Roblox move it to `ServerStorage`). The scripts can run again: they rebuild their own group (`MintModels`) and touch nothing else, but what the user changed by hand inside it is lost. Say so before a second run.
 8. **Check.** Does everything stand on the ground, and is the size right next to a person (1.8 m), a door (2 m), a car (4.5 m)? Then look at the scene, or ask for a picture of it, before you say that it is done.
 
@@ -44,9 +44,9 @@ There you cannot save anything into the project, and your sandbox may not reach 
 
 1. If nothing says which engine it is, ask that one question.
 2. Choose as above. The connector shows a model in 3D when the user wants to see it first.
-3. Give a table: what it is for, the model's name and maker, its size, and the link to its copy (a click downloads it). For the connector's models add `pageUrl`, their page with a 3D view.
+3. Give a table: what it is for, the model's name and maker, its size, and the link to its copy (a click saves it). For the connector's models add `pageUrl`, their page with a 3D view.
 4. Fill the script of the engine's reference with this list and give it as a file. The sizes are in `references/models.md`; `rootName` is the model's name without spaces and signs, every word with a capital letter (Low-Poly Red Fox: `LowPolyRedFox`, for the objects of the list: `police-car` is `PoliceCar`, or what stands behind `root=`).
-5. Then the clicks from the reference: into which folder the downloaded files go, and how the script is run.
+5. Then the clicks from the reference: into which folder the saved files go, and how the script is run.
 
 ## How much a game takes
 

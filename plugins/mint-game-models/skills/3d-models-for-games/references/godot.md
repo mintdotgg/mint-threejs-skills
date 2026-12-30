@@ -1,20 +1,15 @@
 # Godot 4
 
-Godot reads GLB files by itself. Save the copies under `res://models/`, then import them without opening the editor:
-
-```bash
-godot --headless --path . --import
-```
-
-(The program may be called `godot4` or lie in an app folder. Ask for its place if you cannot find it.) One unit is one meter, so the copies are right at scale 1.
+Godot reads GLB files by itself. Save the copies under `res://models/`. The editor imports them as soon as its window is in front. One unit is one meter, so the copies are right at scale 1.
 
 ## Place many at once
 
-Do not write mesh data into a `.tscn` by hand. An instance of the imported scene is enough:
+Do not write mesh data into a `.tscn` by hand. An instance of the imported scene is enough. Save this script in the project; the user opens it in the **Script** workspace and chooses **File**, **Run** there:
 
 ```gdscript
-# res://tools/place_models.gd, run with: godot --headless --path . --script res://tools/place_models.gd
-extends SceneTree
+# res://tools/place_models.gd: open it in the Script workspace, then File, Run
+@tool
+extends EditorScript
 
 # file under res://models, place in meters, turn in degrees (0 looks along +Z), size, collision:
 # "hull" one closed shape for each part, "walls" the exact shape for what people walk into, "trunk" a pillar in the middle for trees (the twisted-tree leans: take "hull"), "none"
@@ -24,7 +19,7 @@ const THINGS := [
 	["low-poly-game-oak-tree", Vector3(-8, 0, -9), 140.0, 0.9, "trunk"],
 ]
 
-func _init() -> void:
+func _run() -> void:
 	var level := Node3D.new()
 	level.name = "MintModels"
 	for thing in THINGS:
@@ -60,7 +55,7 @@ func _init() -> void:
 	scene.pack(level)
 	ResourceSaver.save(scene, "res://models/mint_models.tscn")
 	level.free()
-	quit()
+	EditorInterface.get_resource_filesystem().scan()
 
 func _solid(body: StaticBody3D, level: Node3D, form: Shape3D, place: Transform3D) -> void:
 	var shape := CollisionShape3D.new()
@@ -79,11 +74,11 @@ func _place(node: Node3D, root: Node3D) -> Transform3D:
 	return root.transform * place
 ```
 
-Then add `res://models/mint_models.tscn` to the main scene as an instance. The script writes this file anew each time, so nothing should be changed in it by hand.
+What it says stands in **Output**. Then add `res://models/mint_models.tscn` to the main scene as an instance. The script writes this file anew each time, so nothing should be changed in it by hand.
 
 ## Characters and animals with motions
 
-A copy with `motions` in its `.json` brings them along: the imported scene has an `AnimationPlayer`. Instance it under a `CharacterBody3D` with a capsule instead of using the script above, and play a motion with `$Model/AnimationPlayer.play("walk")`. Motions that repeat need `get_animation("walk").loop_mode = Animation.LOOP_LINEAR` once.
+A copy with `motions` in its `.json` brings them along: the imported scene has an `AnimationPlayer`. Instance it under a `CharacterBody3D` with a capsule instead of using the script above, and play a motion with `get_node("Model/AnimationPlayer").play("walk")`. Motions that repeat need `get_animation("walk").loop_mode = Animation.LOOP_LINEAR` once.
 
 ## When it looks wrong
 
