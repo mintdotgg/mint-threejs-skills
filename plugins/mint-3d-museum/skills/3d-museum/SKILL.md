@@ -1,5 +1,5 @@
 ---
-name: 3d-museum
+name: "3d-museum"
 description: Shows 98 real museum objects in 3D in the chat and tells their stories from the museum's records - dinosaurs and fossils, skulls and teeth, corals and fish, statues, Lincoln's life masks, Amelia Earhart's flight suit, Charlie Parker's saxophone, the Bell X-1, early telegraphs and motors, Chinese bronzes and Buddhas, clothes from 1855 to 1928. Use when someone is curious about one of these, wants a virtual museum tour, a riddle or a quiz, wants to see a fossil, a skull or a historical object from all sides, or needs a lesson, worksheet or slides for history, science or art class.
 ---
 

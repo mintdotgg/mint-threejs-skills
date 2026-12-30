@@ -1,5 +1,5 @@
 ---
-name: 3d-models-for-games
+name: "3d-models-for-games"
 description: Finds free 3D models for Roblox, Unity, Godot, Unreal and Blender games - trees, cars, furniture, animals, characters and NPCs, castles, weapons, food, props, low-poly or realistic - and puts them into the open project in their real size, standing on the ground, with colliders. The models are CC0 and made or scanned by people. Use when someone needs 3D models or game assets, wants to fill a map, level or scene, replace grey boxes and placeholder parts, or when an imported model is white, huge, tiny, lies on its side or lets the player fall through.
 ---
 
