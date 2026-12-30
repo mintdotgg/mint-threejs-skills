@@ -37,7 +37,7 @@ The objects are CC0 models by Kenney, Poly Haven, Quaternius and the Smithsonian
 
 - **Sent:** the name of an object that Claude opens, and the words it searches for, go to `https://mcp.mint.gg/mcp/library`, with the name and version of the app. Your conversation is not sent, nor the language you learn.
 - **Fetched:** the 3D model and its picture, from `https://mint.gg`.
-- **Counted:** which tool was used and whether it found something, under a random session number, never the words. [Privacy](https://docs.mint.gg/privacy)
+- **Counted:** which tool was used, whether it found something and which model was opened, under a random session number, for up to seven years. Never the words you search for. [Privacy](https://docs.mint.gg/privacy)
 - **Run:** nothing by itself. There are no hooks, no scripts and no background processes.
 
 A word is missing or wrong? [Open an issue](https://github.com/mintdotgg/mint-threejs-skills/issues) or write to hello@mint.gg.

@@ -37,7 +37,7 @@ For each model there is a copy for game engines: PNG or JPEG textures in place o
 
 - **Sent:** the words that Claude searches for and the name of a model it opens go to `https://mcp.mint.gg/mcp/library`, with the name and version of the app. Your project, your code and your conversation are not sent.
 - **Fetched:** the model files that Claude chooses, from `https://mint.gg`.
-- **Counted:** which tool was used and whether it found something, under a random session number, never the words. [Privacy](https://docs.mint.gg/privacy)
+- **Counted:** which tool was used, whether it found something and which model was opened, under a random session number, for up to seven years. Never the words you search for. [Privacy](https://docs.mint.gg/privacy)
 - **Run:** nothing by itself. There are no hooks and no background processes. The skill shows Claude short scripts for your engine, which run in your project when you allow it.
 
 ## What we checked
