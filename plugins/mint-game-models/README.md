@@ -31,7 +31,7 @@ For each model there is a copy for game engines: PNG or JPEG textures in place o
 
 - Move everything: 39 characters, 15 cube animals and a few chests and levers have motions, the rest stands still.
 - Brands, or figures from films and games.
-- Upload to Roblox without you: you allow it in Studio, and what is uploaded belongs to your account for good.
+- Upload to Roblox for you: you import the files in Studio yourself, and what you import belongs to your account for good.
 
 ## What it sends, fetches and runs
 

@@ -1,6 +1,6 @@
 # Unity
 
-Unity reads GLB files through its own package **glTFast** (`com.unity.cloud.gltfast` in `Packages/manifest.json`). It works with URP, HDRP and the built-in pipeline. If it is missing, the script below installs it when it runs for the first time; tell the user that it then has to be run once more. By hand: **Window**, **Package Management** (Unity 6.1 and later; before that directly under **Window**), **Package Manager**, **+**, **Install package by name**, `com.unity.cloud.gltfast`.
+Unity reads GLB files through its own package **glTFast** (`com.unity.cloud.gltfast` in `Packages/manifest.json`). It works with URP, HDRP and the built-in pipeline. Many projects have it already. If it is missing, tell the user where Unity offers it: **Window**, **Package Management** (Unity 6.1 and later; before that directly under **Window**), **Package Manager**, **+**, by that name.
 
 Save the copies under `Assets/Models/`. One unit is one meter, and they look along +Z like everything in Unity.
 
@@ -45,12 +45,7 @@ public static class PlaceModels
         {
             var absent = missing.Where(file => !System.IO.File.Exists($"Assets/Models/{file}.glb")).ToArray();
             if (absent.Length > 0) throw new System.IO.FileNotFoundException("Not in Assets/Models: " + string.Join(", ", absent));
-            if (UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.unity.cloud.gltfast") != null)
-                throw new System.InvalidOperationException("glTFast is installed but did not import: " + string.Join(", ", missing));
-            var request = UnityEditor.PackageManager.Client.Add("com.unity.cloud.gltfast");
-            while (Application.isBatchMode && !request.IsCompleted) System.Threading.Thread.Sleep(100);
-            Debug.LogWarning("Unity installs glTFast, its reader for GLB files. When it has finished, run Tools, Place Models again.");
-            return;
+            throw new System.InvalidOperationException("Not imported: " + string.Join(", ", missing) + ". Does the project have glTFast, Unity's own reader for GLB files? Look in the Package Manager.");
         }
         var scene = EditorSceneManager.GetActiveScene();
         if (scene.path != Level)
@@ -98,7 +93,6 @@ public static class PlaceModels
         }
         Undo.RegisterCreatedObjectUndo(group, "Place models");
         EditorSceneManager.MarkSceneDirty(scene);
-        if (Application.isBatchMode) EditorSceneManager.SaveScene(scene);
         Debug.Log($"{Things.Length} models placed. Look at the scene, then save it.");
     }
 
@@ -107,8 +101,6 @@ public static class PlaceModels
 ```
 
 If the ground is not flat, put a `Physics.Raycast` downward into the loop and take the height from it.
-
-With the editor closed you can run it yourself: `-batchmode -projectPath . -executeMethod PlaceModels.Run -quit -logFile -`. The program lies in `/Applications/Unity/Hub/Editor/<version>/Unity.app/Contents/MacOS/Unity` or `C:\Program Files\Unity\Hub\Editor\<version>\Editor\Unity.exe`; the version stands in `ProjectSettings/ProjectVersion.txt`.
 
 ## Characters and animals with motions
 

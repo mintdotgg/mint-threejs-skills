@@ -4,10 +4,9 @@ Unreal reads GLB files itself (Interchange) and turns meters into its centimeter
 
 Save the copies in a folder `ModelFiles` beside `Content`, not in it.
 
-## Who runs the script
+## The user runs one script
 
-- **Epic's own plugin "Unreal Engine Skills" is installed and the editor is open** (tools of `unreal-mcp`): look with `list_toolsets` and `describe_toolset` for a tool that runs Python, run the script with it, and look at the level afterwards. Ask the user to save first.
-- **Otherwise** write the script to a file, for instance `Tools/place_models.py`, and tell the user: open the level, turn on **Edit**, **Plugins**, **Python Editor Script Plugin** (once, then restart), then **Tools**, **Execute Python Script**. What it says stands in **Window**, **Output Log**.
+Write it to a file, for instance `Tools/place_models.py`, and tell the user: save the level, turn on Unreal's own Python for the editor (**Edit**, **Plugins**, **Python Editor Script Plugin**, once, then restart), then **Tools**, **Execute Python Script**. What it says stands in **Window**, **Output Log**.
 
 It can run again: it imports each file once, rebuilds the folder "MintModels" of the Outliner and leaves the rest alone; what was changed by hand inside it is lost then. It does not save the level: the user looks at it and then saves.
 

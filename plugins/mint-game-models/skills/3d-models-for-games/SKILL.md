@@ -23,18 +23,18 @@ The same address with `.json` tells about one copy: `meters` (width, height, dep
 
    | What you find | Engine | Reference |
    | --- | --- | --- |
-   | A Roblox Studio connector, `default.project.json`, `.rbxl`, `.rbxlx`, `.luau` | Roblox | `references/roblox.md` |
+   | `default.project.json`, `.rbxl`, `.rbxlx`, `.luau` | Roblox | `references/roblox.md` |
    | `Assets/` and `ProjectSettings/ProjectVersion.txt` | Unity | `references/unity.md` |
    | `project.godot` | Godot 4 | `references/godot.md` |
    | `*.uproject` | Unreal 5 | `references/unreal.md` |
-   | `*.blend`, or a Blender connector | Blender | `references/blender.md` |
+   | `*.blend` | Blender | `references/blender.md` |
 
    For three.js and other web engines the copies work as they are: one unit is one meter.
 2. **List what the scene needs,** the largest and most visible first. Five to twelve different models are enough for most scenes. Turn, scale and repeat them instead of loading thirty.
 3. **Search the connector for each with one or two plain words:** "pine tree", "race car", "leather sofa", and for the theme itself ("space", "pirate", "medieval"), which finds things whose names you would not guess. Several searches can run side by side. **What it does not have by name, look up in `references/models.md`,** with two or three neighbors in one go: `fridge|refrigerator|freezer`. For low-poly scenes look there in any case, most of it is only in that list. `match: "named"` means that the word is in the name, so read the name: "log" also finds a log flume boat. `related` is only near it: try another word (couch, sofa; lorry, truck) before you take it.
 4. **Keep to one style.** Pass `style: "low-poly"` (Kenney, Quaternius) or `"realistic"` (Poly Haven, Smithsonian). Mixed styles look like a mistake.
 5. **Look at `previewImageUrl` before you choose.** A name can promise more than the model. For the objects of the list the picture is `https://mint.gg/paper-files/dec3512/<name>.webp`. All pictures are `.webp` files that can be opened as they are. Two things are better in the copies than in the pictures: Kenney's ten low-poly trees have the colors of real trees instead of turquoise and pink, and glass and flames of lamps, lanterns and clocks are clear instead of black.
-6. **Save the copies into the project** under their own names. Write every address out in one plain download command: a command with a loop or a variable cannot be checked, so Claude Code asks about it or refuses it. Note in one file (`MODELS.md` beside them) the name, the maker, "CC0 1.0" and the `pageUrl` of each.
+6. **Save the copies into the project** under their own names. Write every address out in one plain download command, so that the user can read what is fetched. Note in one file (`MODELS.md` beside them) the name, the maker, "CC0 1.0" and the `pageUrl` of each.
 7. **Place them.** Give each its own turn, and trees a slightly different size (0.85 to 1.15), so that copies do not show. Leave paths and doors free. If something stood there as a grey box, take the box out of the way without deleting it (switch it off, or in Roblox move it to `ServerStorage`). The scripts can run again: they rebuild their own group (`MintModels`) and touch nothing else, but what the user changed by hand inside it is lost. Say so before a second run.
 8. **Check.** Does everything stand on the ground, and is the size right next to a person (1.8 m), a door (2 m), a car (4.5 m)? Then look at the scene, or ask for a picture of it, before you say that it is done.
 
@@ -58,7 +58,7 @@ There you cannot save anything into the project, and your sandbox may not reach 
 
 Most low-poly models have fewer than 1,000 triangles, nearly all fewer than 8,000. Realistic ones have 2,000 to 20,000, usually about 12,000. `max_triangles` in a search leaves out what is too heavy.
 
-**Never upload anything to somebody's account before they have said yes.** In Roblox every import is an upload for good; its page says how to ask.
+**You never upload anything.** In Roblox every import is an upload into the user's own account, for good. The user does it in Studio, and the page for Roblox says what they should know before.
 
 ## What the library does not have
 

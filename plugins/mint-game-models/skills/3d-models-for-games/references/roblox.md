@@ -2,21 +2,11 @@
 
 One stud is 0.28 m, so a meter is 3.57 studs. A mesh may have 20,000 triangles at most, and an upload 20 MB; every copy stays below both. Roblox looks along -Z, the models along +Z.
 
-There are three parts: get the files into the place, then run one script that sizes and places everything, then look.
+There are three parts: the user gets the files into the place, runs one script that sizes and places everything, and then looks.
 
-## 1a. With Roblox Studio connected (its own MCP server)
+## 1. Get the files into the place
 
-Studio has an MCP server built in. If its tools are missing and the user would like Claude to do the clicking: in Studio open **Assistant**, **…**, **Manage MCP Servers**, turn on **Enable Studio as MCP server**, turn on Claude Code or Claude Desktop under **Quick connect**, then start that app again.
-
-1. `list_roblox_studios` gives the `studio_id` that every call needs. The place has to belong to a published game, because permissions are saved for each game.
-2. Uploading needs two things that only the user can allow: `asset:read` and `asset:write` under **MCP Permissions**, **Publish & manage assets**, and a folder that is approved for uploads. Save the copies into that folder.
-3. **Ask before you upload.** Name the models. An upload is a permanent asset of whoever owns the game, it goes through Roblox's moderation, and you cannot delete it.
-4. Studio's own skill does the rest of the import; load it with Studio's `skill` tool: `rbx-import-asset`. Without it: `open_cloud_invoke`, `POST /assets/v1/assets`, asset type `Model`, display name = the file's name without `.glb`, the file as `model/gltf-binary`; ask `/assets/v1/operations/<id>` until it is done; then `insert_asset` with the asset ID.
-5. Run the script below with `execute_luau` in Edit, then look with `screen_capture`.
-
-## 1b. Without that connection
-
-Write the clicks into a file for the user, with your script beside it as a text file:
+The user does this in Studio. Write the clicks into a file for them, with your script beside it as a text file:
 
 1. If the game is running, press **Stop**. Then **File**, **Save to Roblox**. Importing puts the models into the user's own Roblox account, and that needs a saved game. Say so before.
 2. **File**, **Import**. Open the folder with the copies, select all `.glb` files, **Open**, leave the settings as they are, **Import**. The models now stand somewhere, in a wrong size. That is normal.
