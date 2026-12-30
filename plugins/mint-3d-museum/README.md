@@ -8,7 +8,7 @@ In the Claude apps open **Plugins** and search for "Mint". If the plugin's page 
 
 - "Show me a dinosaur."
 - "Give me a tour: how did people learn to use electricity?"
-- "What did Lincoln look like before and after the war?"
+- "What did Lincoln look like before the war and near its end?"
 - "Ask me a riddle about something in the museum."
 - "Plan 45 minutes about fossils for my sixth grade, with a worksheet."
 
@@ -21,12 +21,12 @@ Amelia Earhart's flight suit. Charlie Parker's saxophone. The orange plane that 
 | Part | What it does |
 | --- | --- |
 | Skill `3d-museum` | Opens the objects, tells their stories, knows twelve tours, and writes riddles, lessons and worksheets |
-| List `collection.md` | The 98 objects with age, place, maker or finder, real size, a link to the museum's record, and the story |
+| List `collection.md` | The 98 objects with age, place, maker or finder and real size, as far as the record gives them, a link to the museum's record, and the story |
 | Connector `mint-free-models` | Opens a model in the 3D viewer. It also searches more than 600 other free models |
 
 ## Where the facts come from
 
-From the open records of the National Museum of Natural History, the National Museum of American History, the National Museum of African American History and Culture, the National Portrait Gallery, the Smithsonian American Art Museum, the National Museum of Asian Art, the National Museum of African Art, Cooper Hewitt, the National Air and Space Museum and the National Postal Museum, read on December 30, 2026, and from looking at every scan. Records and scans are CC0, free for any use. We wrote the stories in our own words; each has the link to its record, so you can check them. Ages in years are the usual spans of the ages that the records name.
+From the open records of the National Museum of Natural History, the National Museum of American History, the National Museum of African American History and Culture, the National Portrait Gallery, the Smithsonian American Art Museum, the National Museum of Asian Art, the National Museum of African Art, Cooper Hewitt, the National Air and Space Museum and the National Postal Museum, read on December 30, 2026, and from looking at every scan. A few sentences are common knowledge that no record mentions. Records and scans are CC0, free for any use. We wrote the stories in our own words; each has the link to its record, so you can check them. Ages in years are the usual spans of the ages that the records name.
 
 This plugin is made by Mint. It is not made, checked or endorsed by the Smithsonian Institution.
 

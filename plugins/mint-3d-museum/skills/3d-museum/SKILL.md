@@ -23,22 +23,22 @@ The answer of the viewer speaks of the file, not of the object. For the real siz
 
 - **A tour:** four to six objects with a thread, one after the other, with a question in between.
 - **A riddle:** three clues without the name, from hard to easy. After the guess, open the viewer.
-- **Two side by side:** Lincoln in 1860 and in 1865, the gym suits of 1855 and 1918, the two Arrow Makers. What changed?
+- **Two side by side:** Lincoln in 1860 and in 1865, the gym suits of about 1860 and of 1918, the two Arrow Makers. What changed?
 - **A lesson, a worksheet, slides, a quiz** (below).
 
 | Tour | Objects |
 | --- | --- |
 | 400 million years in ten objects | spiny-trilobite-fossil, diplocaulus-fossil-skull, diademodon-fossil-skull, archaeopteryx-fossil-slab, allosaurus-claw-fossil, triceratops-dinosaur-skeleton, uintatherium-fang-fossil, prehistoric-cat-fossil-skull, megalodon-tooth-fossil, woolly-mammoth-molar-fossil |
-| Teeth tell what somebody ate | allosaurus-jaw-fossil, megalodon-tooth-fossil, shark-jaw-specimen, saber-toothed-cat-fang-fossil, uintatherium-fang-fossil, woolly-mammoth-molar-fossil |
+| Teeth tell what somebody ate | allosaurus-jaw-fossil, megalodon-tooth-fossil, shark-jaw-specimen, saber-toothed-cat-fang-fossil, woolly-mammoth-molar-fossil, and the exception, uintatherium-fang-fossil: tusks of a plant eater |
 | Hands, claws and flippers | pilot-whale-flipper-skeleton, giant-ground-sloth-claw-fossil, allosaurus-claw-fossil, abraham-lincoln-hands-cast, sculpted-forearm-hand-cast |
 | When science corrected itself | prehistoric-theropod-jaw-fossil, prehistoric-crocodile-jaw-fossil, pteranodon-fossil-wing, prehistoric-cat-fossil-skull |
 | How we learned to use electricity | antique-trough-battery, antique-electric-motor, antique-brass-telegraph-key, antique-telegraph-relay, antique-induction-coil, brass-tangent-galvanometer |
 | Abraham Lincoln, up close | wooden-riverboat-scale-model, abraham-lincoln-life-mask, abraham-lincoln-hands-cast, abraham-lincoln-1865-life-mask |
-| Famous owners | vintage-alto-saxophone, vintage-aviator-flight-suit, bell-x1-rocket-plane, wooden-riverboat-scale-model, antique-steel-farm-plow |
+| Famous names | vintage-alto-saxophone, vintage-aviator-flight-suit, bell-x1-rocket-plane, wooden-riverboat-scale-model, antique-steel-farm-plow |
 | Women who sculpted | old-arrow-maker-marble-statue, classical-marble-portrait-bust, girl-skating-bronze-statue, theodore-roosevelt-bronze-relief |
 | Clothes from 1855 to 1928 | victorian-two-piece-outfit, victorian-cotton-apron, vintage-athletic-dress-uniform, vintage-dragon-embroidered-dress, vintage-lace-patterned-dress, vintage-aviator-flight-suit |
 | Three thousand years of China | shang-dynasty-bronze-gong-ewer, han-dynasty-incense-burner, amitabha-stone-relief, ancient-buddha-stone-statue, winged-guardian-statue, qing-porcelain-lidded-vase |
-| What a soldier carried, 1914 to 1918 | french-adrian-helmet, vintage-military-canteen, cast-iron-vintage-can-opener, antique-brass-stereoscope |
+| From the years of the First World War | french-adrian-helmet, vintage-military-canteen, cast-iron-vintage-can-opener, antique-brass-stereoscope |
 | Slavery and freedom | colonial-earthenware-pot, antique-stoneware-jar, historic-timber-log-cabin, wounded-scout-sculpture, victorian-leather-photo-album, victorian-sculpted-figurine-group |
 
 ## For a class
@@ -55,10 +55,10 @@ Write in the language and for the age of the class. For worksheets and slides th
 
 ## With respect
 
-- **Slavery and freedom, the peace medal, The Dying Tecumseh:** real people suffered. Tell it plainly, in words that fit the age. No riddles, no jokes, no games with these.
-- The masks and hands of Lincoln were taken from the living man. The model of the Greek Slave is a nude: tell a teacher before a class sees it. The Buddhas are works of faith.
+- **Slavery and freedom, the Greek Slave, the peace medal, The Dying Tecumseh:** real people suffered. Tell it plainly, in words that fit the age. No riddles, quizzes, games or jokes with these.
+- The masks and hands of Lincoln were taken from the living man. The model of the Greek Slave is a nude: tell a teacher before a class sees it. The Buddhas and the stone from the temple in Nauvoo are works of faith: speak of them as such.
 - The labels are those of American museums today. If somebody sees it differently, say what is known and what is judged.
 
 ## What it does not have
 
-No Tyrannosaurus, no mummies, no paintings, no weapons of the wars. `search_free_3d_models` finds more than 600 other free models, a low-poly T-rex among them. Those were made by artists: say that it is a model and no scan of a real thing.
+No Tyrannosaurus, no mummies, no paintings, no weapons of the wars. `search_free_3d_models` finds more than 600 other free models, a low-poly T-rex among them. Most of those were made by artists. Never present one of them as a museum object.
