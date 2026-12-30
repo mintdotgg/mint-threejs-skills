@@ -47,7 +47,7 @@ model.position.y -= new THREE.Box3().setFromObject(model).min.y;
 model.traverse(obj => { if (obj.isMesh) obj.castShadow = obj.receiveShadow = true; });
 ```
 
-**Motions** (what the list marks with `moves`): `new THREE.AnimationMixer(model)`, then `mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "walk")).play()` and `mixer.update(dt)` in every frame. For a second copy of a figure use `SkeletonUtils.clone`. The names of its motions stand in its `.json`: Kenney's are `idle`, `walk`, `sprint`, `jump`, `die`, KayKit's `Idle`, `Walking_A`, `Running_A`, `Death_A`. With the kit, `createFigure` does all this.
+**Motions** (what the list marks with `moves`): `new THREE.AnimationMixer(model)`, then `mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "walk")).play()` and `mixer.update(dt)` in every frame. For a second copy of a figure use `SkeletonUtils.clone`. The names of all motions stand in `everyday.json` in that repository: Kenney's are `idle`, `walk`, `sprint`, `jump`, `die`, KayKit's `Idle`, `Walking_A`, `Running_A`, `Death_A`. With the kit, `createFigure` does all this.
 
 Other engines:
 
