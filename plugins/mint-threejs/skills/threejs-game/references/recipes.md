@@ -33,6 +33,18 @@ The core of each kind, on the kit. All of it runs in `stage.onStep(dt => ...)` u
 - Falling: `depth: 8, onFall: () => { lives -= 1; view.behind(walker.facing); }`, and `lowest` for the camera a little under the lowest island. Checkpoints: `walker.moveTo(point, facing)`.
 - A dark disc straight under the figure shows where it will land. Without it nobody hits a platform. Coins in an arc over a gap show how to jump it.
 
+## Figures that move
+
+`createFigure(object)` plays the motions of every model that the list of everyday objects marks with `moves`.
+
+- **The player:** `hero.follow(walker, dt)` right after `walker.step(...)`. It stands, walks, runs, jumps and falls by itself.
+- **Enemies and passers-by** have no walker. Give `follow` their own `{ velocity }`, and turn the object with `Math.atan2(velocity.x, velocity.z)`.
+- **A blow:** `const seconds = orc.play("attack", { once: true })`, and let it count after about half of that time, if the other one is still in reach. After it `follow` goes on by itself.
+- **Who falls:** `play("die", { stay: true })`, no more `follow`, only `step(dt)`, and take the object away after two seconds. `play("idle")` gets a player up again.
+- **In a car, on a bench:** `car.add(object)`, then `play("drive")` or `play("sit")` once and `step(dt)` in every step. `names` tells all that a file has, for example `pick-up` or `emote-no`.
+- **Chests, levers, mills:** `play("open", { stay: true })`, and `reset()` for a new round. For a mill `play(mill.names[0])`.
+- Kenney's figures (225 KB) fit into a single file for the chat. Each has a mixer of its own and two to six draw calls, twice that with its shadow. In a crowd on a phone let the far ones step only every third time, with three times the `dt`.
+
 ## Top-down shooting
 
 - `highCamera`. Aim with the mouse: cast a ray from the camera through the pointer onto the plane y = 0. On a phone aim at the nearest enemy.

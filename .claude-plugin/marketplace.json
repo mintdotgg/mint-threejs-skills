@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Free Three.js games, 3D websites, and CC0 model library plugins by Mint.",
-    "version": "1.0.6"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "mint-threejs",
       "source": "./plugins/mint-threejs",
-      "description": "Make your own 3D game and play it in the browser: racing, platformer, tower defense, shooter. Claude builds it with three.js and WebGL from a tested kit (light, controls, cameras, touch, sound) and a search over 700 free CC0 models, low-poly or realistic, that people made or scanned. Also for 3D websites and product viewers.",
-      "version": "1.0.6",
+      "description": "Make your own 3D game and play it in the browser: racing, platformer, tower defense, shooter. Claude builds it with three.js and WebGL from a tested kit (light, controls, cameras, touch, sound) and nearly 2,000 free CC0 models, low-poly or realistic, that people made or scanned, with characters that walk and fight. Also for 3D websites and product viewers.",
+      "version": "1.2.0",
       "author": {
         "name": "FKR Inc",
         "url": "https://mint.gg"

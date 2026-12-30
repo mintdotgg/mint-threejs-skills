@@ -1,6 +1,6 @@
 ---
 name: threejs-website
-description: Puts 3D on web pages with three.js or React Three Fiber - product viewers, color configurators, hero scenes, scroll scenes and model galleries that load fast, let the page scroll and work on phones and with a keyboard. Use when someone wants a 3D model on their site or shop, or when an embedded three.js scene slows the page down, catches the scroll wheel, looks dark or breaks on phones.
+description: Puts 3D on web pages with three.js, WebGL or React Three Fiber - product viewers, 3D configurators, landing page hero scenes, scroll scenes and model galleries that load fast, let the page scroll and work on phones and with a keyboard. Use when someone wants a 3D model on their site or shop, or when an embedded three.js scene slows the page down, catches the scroll wheel, looks dark or breaks on phones.
 ---
 
 # 3D on a web page
@@ -27,7 +27,7 @@ It loads the model when the container nears the viewport, keeps the poster image
 1. **Ask what the 3D is for.** Product inspection, visual impression, or interaction? For a purely decorative impression, a short video or still image is often better, and it is honest to say so.
 2. **Get the model.** Use the customer's own GLB, or search free CC0 placeholders with the `free-3d-models` skill. For an e-commerce store, clearly mark any placeholder that is not the exact product. For custom products without a model yet, a phone scan works for matte items, or a 3D freelancer/studio for complex items.
 3. **Make it light.** Aim for 1 to 3 MB, under 100,000 triangles, and textures at most 2048 px. Optimize meshes and compress textures with glTF Transform or Blender; when using Meshopt compression, attach Three.js's `MeshoptDecoder` to `GLTFLoader`.
-4. **Put a poster picture first.** `chair.snapshot()` captures the starting angle as a data URL. Give the container an explicit `aspect-ratio` so the poster aligns cleanly behind the canvas across viewports.
+4. **Put a poster picture first.** `chair.snapshot()` captures the starting angle as a data URL. For a model of the free library, a picture without a background is ready (`free-3d-models`, "As a picture"), which also serves the other cards of a gallery and phones that should not load 3D. Give the container an explicit `aspect-ratio` so the poster aligns cleanly behind the canvas across viewports.
 5. **Build it** with `references/kit.md` or the project's existing stack.
 6. **Verify it** on desktop and narrow mobile screens: confirm page scrolling with wheel and touch drag, horizontal rotation, keyboard controls, graceful fallback when the model fails to load, and readable layout. State clearly what you could not verify (such as real iOS Safari hardware).
 
@@ -81,7 +81,7 @@ In Next.js, load the viewer dynamically with SSR disabled inside a client compon
 
 ## In Claude's chat
 
-For an interactive artifact, build a single HTML file with a pinned Three.js import map from jsDelivr, inline `showcase.js` and `recolor.js` from `references/kit.md`, and embed any user-uploaded GLB on `globalThis.__files` as base64 (`showcase.js` reads it automatically without network fetches).
+For an interactive artifact, build a single HTML file with a pinned Three.js import map from jsDelivr, inline `showcase.js` and `recolor.js` from `references/kit.md`, and embed the GLB on `globalThis.__files` as base64 with a small script, under its file name and ahead of the module (`showcase.js` reads it automatically without network fetches). Take the file that the user uploaded, or a placeholder from the folder `glb` of our public GitHub repository `mintdotgg/free-low-poly-models`, which the sandbox of a chat can usually reach.
 
 ## Before you hand over
 

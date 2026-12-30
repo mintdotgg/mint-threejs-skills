@@ -1,13 +1,31 @@
 ---
 name: threejs-game
-description: 3D browser game development with three.js and WebGL - builds, extends and repairs playable JavaScript games with real 3D models, tested controls, cameras, touch input and sound. Use when someone wants a 3D game or game-like scene in the browser (driving, walking, platforms, collecting, racing, shooting, herding, tower defense, runners), also as an artifact to play in the chat, or when their three.js game shows black or wrongly sized models, jitter, falling through the floor, poor phone controls or low frame rates.
+description: 3D browser game development with three.js and WebGL - builds, extends and repairs JavaScript games (racing, driving, platformer, tower defense, runner, shooter, walking, collecting, herding, minigames) with real 3D models, tested controls, cameras, touch input and sound. Use when someone wants a game with a world to move around in (zombies, racing, jumping, shooting, exploring, a simulator), to play in the browser or right here in the chat, also when they do not say 3D, but not for 2D, card, board or text games; and when their three.js game shows black or wrongly sized models, jitter, falling through the floor, poor phone controls or low frame rates.
 ---
 
 # Three.js game
 
-`references/kit.md` beside this file contains a complete small starter game (Sheep Rush) built on a kit of small, tested browser modules (`stage.js`, `models.js`, `shapes.js`, `input.js`, `walker.js`, `car.js`, `cameras.js`, `feel.js`, `hud.js`). **Start from this kit, even when the game looks quite different**, so lighting, real-world sizes, controls, touch, sound, start, pause, and end states work cleanly on desktop and mobile.
+`references/kit.md` beside this file contains a complete small starter game (Sheep Rush) built on a kit of small, tested browser modules (`stage.js`, `models.js`, `shapes.js`, `input.js`, `walker.js`, `figure.js`, `car.js`, `cameras.js`, `feel.js`, `hud.js`). **Start from this kit, even when the game looks quite different**, so lighting, real-world sizes, controls, touch, sound, start, pause, and end states work cleanly on desktop and mobile.
 
-**Use real CC0 3D models for what the player looks at.** They save modelling time and look cohesive. Use the `mint-free-models` connector (`search_free_3d_models`) to search over 700 human-made and museum-scanned CC0 models, inspect `previewImageUrl` or `show_free_3d_model`, and place the chosen GLB files in `public/models/`. Examples of ready low-poly slugs:
+**Use real CC0 3D models for what the player looks at.** They save modelling time and look cohesive. There are two places, and most games need both:
+
+- **The connector** `mint-free-models` (`search_free_3d_models`) searches over 700 human-made and museum-scanned CC0 models. Inspect `previewImageUrl` or `show_free_3d_model`.
+- **The list** `../free-3d-models/references/everyday-objects.md` (it belongs to the skill `free-3d-models`) has nearly 1,300 more low-poly ones that the connector does not know: houses, street furniture, food, things to collect, and **39 people, monsters and robots that stand, walk, run, jump and fight**. Search in it for two or three words at once, do not read it whole. The files, in their real size, are in our public GitHub repository `mintdotgg/free-low-poly-models`: folder `glb`, each under its name, with a picture in `thumbs` (webp). The low-poly models of the connector are there as well, with a picture as jpg.
+
+**`search_free_3d_models` is not there?** Look for it by name first, tools can load late. If you do not find it, the plugin's connector is still off: in the Claude apps somebody has to connect it once. Say so in one line: "To search all models and see them here, open **Plugins** in Claude, choose Three.js Games and 3D Sites, and press **Connect** under **Connectors**. It needs no account." In a company's organization an owner adds it. Do not wait for it: the list and the names in the two tables below work without it.
+
+Place the chosen GLB files in `public/models/`. Low-poly names from the list:
+
+| Theme | Names, a selection |
+| --- | --- |
+| **Figures that move** | knight, adventurer, archer, mage-light, barbarian-light, hooded-rogue-light, knight-in-armor-light, orc, old-pirate, soldier, police-officer, farmer, construction-worker, scientist, man-in-a-suit, woman-in-grey, skater-girl, zombie, vampire, skeleton, skeleton-warrior-light, ghost, purple-alien, small-robot |
+| Animals that walk | cube-dog, cube-cat, cube-bunny, cube-chick, cube-pig, cube-cow, cube-lion, cube-monkey, cube-elephant (each a cube with a face and feet) |
+| To collect | coin, heart, golden-star, green-crystal, jewel, iron-key, potion-bottle, closed-chest (it opens) |
+| Town | house, house-with-a-garage, cottage, apartment-building, corner-shop-building, hospital, glass-skyscraper, city-bus, fire-truck, ambulance, city-taxi, bench, fire-hydrant, old-street-lamp, stop-sign, construction-cone |
+| Shop, kitchen | fridge, shelf-with-cans, shopping-cart, cash-register, cheeseburger, donut, birthday-cake, milk-carton |
+| Sea, sky, space | large-sailing-ship, large-pirate-ship, rowing-boat, cloud, rock, rocket-ship, flying-saucer, astronaut, moon-rover, meteor |
+
+Low-poly slugs of the connector:
 
 | Theme | Names, a selection |
 | --- | --- |
@@ -22,14 +40,16 @@ description: 3D browser game development with three.js and WebGL - builds, exten
 | Town, food | street-traffic-light, wooden-signpost, hot-dog-stand, arcade-cabinet, burger-patty, taco, baguette, low-poly-hoodie-character, low-poly-businessman-character |
 | Trees | low-poly-game-oak-tree, low-poly-round-pine-tree, low-poly-game-pine-tree, low-poly-autumn-oak-tree, low-poly-tall-palm-tree, low-poly-savanna-acacia-tree |
 
-There is no sailing ship, ordinary house, road, rock, coin, or cloud: `shapes.js` builds houses and roads, and simple meshes in matching colors handle the rest.
+Roads, ground and platforms come from `shapes.js`, and so does a whole town of plain houses in one draw call.
 
 ## In the chat: building a single-file artifact
 
-Artifacts run in a sandboxed iframe that can load Three.js from jsDelivr via an import map, but cannot fetch external GLB files at runtime. To build a playable artifact from `references/kit.md`:
+Artifacts run in a sandboxed iframe that can load Three.js from jsDelivr via an import map, but cannot fetch external GLB files at runtime, so the models have to be inside the file. To build a playable artifact from `references/kit.md`:
 - Keep your game code and the needed `src/kit/` modules readable inside a single HTML file with a pinned Three.js import map.
-- If the user has uploaded GLB files, embed them inline as base64 entries on `globalThis.__files` (`models.js` reads them automatically without fetching). Keep embedded models under roughly 1 to 4 MB total.
-- If no local GLB files are available in the chat environment, tell the user and build cleanly with `shapes.js` and matching procedural meshes while sharing direct `mint-free-models` links for local use.
+- **Show the main thing at once.** Open the model that the game is about with `show_free_3d_model`, if the connector has it, and say in one sentence what you are going to build. The user sees it turn after a few seconds and can still say "rather the red one". Everything else comes with the game.
+- **Then get the GLB files:** those that the user uploaded, or the low-poly ones from our public GitHub repository `mintdotgg/free-low-poly-models`. Its folder `glb` has the 272 low-poly models of the connector and all of the list, each under its slug. Every model in the two tables above is there, and most files are under 256 KB. Fetch only the few you need, each by its raw address, not the whole repository. The sandbox of a chat can usually reach GitHub, even where it cannot reach our website.
+- **Put them into the page with a small script,** never by hand: one base64 entry for each model on `globalThis.__files`, under its file name, in a plain script tag that stands before the game's module. `models.js` looks there once, when it loads, and then fetches nothing. Take only what the game uses, roughly 1 to 4 MB in total.
+- If GitHub is out of reach as well, tell the user and build cleanly with `shapes.js` and matching procedural meshes while sharing direct `mint-free-models` links for local use.
 
 ## Done means
 
@@ -41,8 +61,8 @@ Artifacts run in a sandboxed iframe that can load Three.js from jsDelivr via an 
 ## The way there
 
 1. **Decide, in five lines, and tell the user:** what the player does all the time, the goal, what presses them (time, enemies, falling), how it ends, the camera. Ask only when you cannot choose sensibly. A small game that is finished beats a large one that is not.
-2. **Set up.** For a new project, scaffold the modules from `references/kit.md` (`index.html`, `src/kit/`, `src/main.js`) with Three.js and the user's preferred bundler. Give it its own name (`title` and background color in `index.html`, `sky` in `main.js`). For an existing project, keep its structure and copy only the `src/kit/` modules you need—they depend on Three.js and nothing else. In React Three Fiber use its own canvas, loop, and loader, and reuse `walker.js`, `car.js`, `input.js`, `shapes.js`, and `feel.js`.
-3. **Find the models** before you write the world, because they decide how it looks. Search with `free-3d-models` (`search_free_3d_models`), inspect `previewImageUrl` or `show_free_3d_model` (a name can promise more than the model), and save the chosen GLB files into `public/models/`.
+2. **Set up.** For a new project, scaffold the modules from `references/kit.md` (`index.html`, `src/kit/`, `src/main.js`) with Three.js and the user's preferred bundler. Give it its own name (`title` and background color in `index.html`, `sky` in `main.js`). For an existing project, keep its structure and copy only the `src/kit/` modules you need—they depend on Three.js and nothing else. In React Three Fiber use its own canvas, loop, and loader, and reuse `walker.js`, `figure.js`, `car.js`, `input.js`, `shapes.js`, and `feel.js`.
+3. **Find the models** before you write the world, because they decide how it looks. Search with `search_free_3d_models` and in the list, inspect `previewImageUrl` or `show_free_3d_model` (a name can promise more than the model), and save the chosen GLB files into `public/models/`.
 4. **Make it playable with few things:** ground, player, goal, end. Replace what is in `src/main.js` and keep its order: world, rules, picture, flow. Give each kind of actor a file of its own, as `src/flock.js` does.
 5. **Then the world, then the feel** (below).
 6. **Verify and repair** visual alignment, sizes, grounding, camera sightlines, and win/lose/restart flow on desktop and narrow mobile viewports.
@@ -57,12 +77,13 @@ Artifacts run in a sandboxed iframe that can load Three.js from jsDelivr via an 
 | `shapes.js` | `createShapes()` for what the library lacks: `house`, `road`, `box`, `post`, `patch`. A whole town becomes one mesh, and its `solids` fit `createCar` and `world.box` |
 | `input.js` | Keys, mouse, gamepad and touch as `input.x`, `input.y`, `held("jump")`, `pressed("action")`, `takeLook()`. Pass `buttons: ["jump"]` for round buttons on phones, `stick: "anywhere"` when the camera turns by itself |
 | `walker.js` | `createWorld()` holds solid boxes, posts, ramps. `createWalker({ world, object })` walks, runs, jumps, climbs ramps, slides along walls, rides moving `floors`, and recovers after a fall with coyote time |
+| `figure.js` | `createFigure(object)` plays the motions of a model that has some. `follow(walker, dt)` stands, walks, runs, jumps and falls by itself; `play("attack", { once: true })`, `play("die", { stay: true })` |
 | `car.js` | `createCar({ object, solids, limit })`: driving with slight drift. Stops at circles and turned boxes, stays in a round or square field, turns parts named "wheel" |
 | `cameras.js` | `followCamera` (behind a figure, turned by dragging), `chaseCamera` (behind a car), `highCamera` (from above). The first two stay clear of walls |
 | `feel.js` | `createSound()` synthesized audio without files, `createBursts(scene)`, `createShake(camera)` |
 | `hud.js` | `createHud({ score: "Score" })`: values, short notes, and one card for start, pause and end. `createRecord(name)` keeps the best result |
 
-`references/walk-example.md` is a second complete game for a figure on foot. `references/recipes.md` covers racing, delivery errands, platforms, top-down shooting, runners, tower defense, first person, physics puzzles, solvability checks, and embedding a game inside a web page.
+`references/walk-example.md` is a second complete game, with a knight who walks, runs and jumps. **For a game with somebody on foot start from it.** `references/fight-example.md` is a third one, from above: a knight against zombies who walk, strike and fall. `references/recipes.md` covers figures that move, racing, delivery errands, platforms, top-down shooting, runners, tower defense, first person, physics puzzles, solvability checks, and embedding a game inside a web page.
 
 ## Rules that keep a game right
 
@@ -79,7 +100,7 @@ Artifacts run in a sandboxed iframe that can load Three.js from jsDelivr via an 
 
 ## Feel, cheapest first
 
-A synthesized sound for every player action, rising in pitch on streaks. Particle bursts on collect or hit. Camera FOV widening with speed. Small camera shake on impact. Gentle hop or squash on movement for unrigged models. Brief center notes at start and in the final ten seconds. Ground landmarks (grass, stones, lines) for sense of speed. Keep the first ten seconds welcoming.
+A synthesized sound for every player action, rising in pitch on streaks. Particle bursts on collect or hit. Camera FOV widening with speed. Small camera shake on impact. Gentle hop or squash on movement for models without motions. Brief center notes at start and in the final ten seconds. Ground landmarks (grass, stones, lines) for sense of speed. Keep the first ten seconds welcoming.
 
 ## Common visual fixes
 
@@ -98,4 +119,4 @@ A synthesized sound for every player action, rising in pitch on streaks. Particl
 
 ## If a model does not exist
 
-Try another common word, then a close substitute. Otherwise build it with `shapes.js` in matching colors, or ask the user for a GLB of their own. Figures in the library are static; for skeletal animation, `loadModel` preserves animation clips in `userData.animations` for an `AnimationMixer`.
+Try another common word in both places, then a close substitute. Otherwise build it with `shapes.js` in matching colors, or ask the user for a GLB of their own. The figures of the connector stand still and hop when they walk; those of the list that say `moves` have motions, and `createFigure` plays them. It also plays a GLB of the user's own, by the names in its `names`.

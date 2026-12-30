@@ -1,14 +1,16 @@
 # Walk Example (`main.js` for a figure on foot)
 
-Complete `src/main.js` replacement for the `starters/threejs-game/` starter, demonstrating `createWorld`, `createWalker`, and `followCamera`.
+Complete `src/main.js` replacement for the `starters/threejs-game/` starter, demonstrating `createWorld`, `createWalker`, `createFigure`, and `followCamera`: a knight who walks, runs and jumps, and chests that open.
 
 ```js
-// Chest Hunt: a second complete game, for a figure on foot instead of a car. To try it, copy it over src/main.js and name these
-// files in models.json: low-poly-knight-character (knight), medieval-fantasy-inn (inn), medieval-blacksmith-shop (smithy),
-// medieval-bell-tower (tower), fantasy-treasure-chest (chest), low-poly-round-pine-tree (pine).
+// Chest Hunt: a second complete game, for a figure on foot instead of a car. To try it, copy it over src/main.js and put these
+// files from our GitHub repository mintdotgg/free-low-poly-models into public/models: knight, who walks, runs and jumps, and
+// low-poly-treasure-chest (chest), which opens, from the list of everyday objects; medieval-fantasy-inn (inn),
+// medieval-blacksmith-shop (smithy), medieval-bell-tower (tower) and low-poly-round-pine-tree (pine) from the connector.
 import * as THREE from "three";
 import { followCamera } from "./kit/cameras.js";
 import { createBursts, createSound } from "./kit/feel.js";
+import { createFigure } from "./kit/figure.js";
 import { createHud } from "./kit/hud.js";
 import { createInput } from "./kit/input.js";
 import { loadModel, preload, scatter, spread } from "./kit/models.js";
@@ -55,31 +57,34 @@ async function main() {
   const chests = await Promise.all(spots.map(async ([x, y, z]) => {
     const object = await loadModel(file("chest"), { width: 1.1 });
     object.position.set(x, y, z);
+    object.rotation.y = Math.atan2(-x, 8 - z);
     stage.scene.add(object);
-    return { object, found: false };
+    return { object, lid: createFigure(object), found: false };
   }));
-  const object = await loadModel(file("knight"), { height: 1.7 }), walker = createWalker({ world, object, z: 8 });
+  const object = await loadModel(file("knight"), { height: 1.7 }), walker = createWalker({ world, object, z: 8 }), knight = createFigure(object);
   stage.scene.add(object);
   game.player = walker.position;
 
   function begin() {
     walker.moveTo(new THREE.Vector3(0, 0, 8), Math.PI);
     view.behind(walker.facing);
-    for (const chest of chests) { chest.found = false; chest.object.visible = true; }
+    for (const chest of chests) { chest.found = false; chest.lid.reset(); }
     Object.assign(game, { phase: "play", found: 0, seconds: 0 });
     hud.set("found", "0 of " + (chests.length));
   }
 
   stage.onStep(dt => {
     input.update();
-    if (game.phase !== "play") return;
+    for (const chest of chests) chest.lid.step(dt);
+    if (game.phase !== "play") return knight.step(dt);
     walker.step(dt, input, view.angle);
+    knight.follow(walker, dt);
     game.seconds += dt;
     hud.set("time", Math.floor(game.seconds));
     for (const chest of chests) {
       if (chest.found || chest.object.position.distanceTo(walker.position) > 1.4) continue;
       chest.found = true;
-      chest.object.visible = false;
+      chest.lid.play("open", { stay: true });
       game.found += 1;
       hud.set("found", (game.found) + " of " + (chests.length));
       sound.play("pickup", { pitch: 1 + game.found * 0.08 });
@@ -88,6 +93,7 @@ async function main() {
     if (game.found < chests.length) return;
     game.phase = "end";
     sound.play("win");
+    knight.play("cheer");
     void hud.card({ title: "All found!", text: "It took you " + (Math.ceil(game.seconds)) + " seconds.", button: "Play again" }).then(begin);
   });
   stage.onFrame(dt => {
@@ -97,6 +103,7 @@ async function main() {
   });
 
   walker.step(0, input);
+  knight.play("idle");
   stage.start();
   Object.assign(game, { ready: true, phase: "start" });
   await hud.card({

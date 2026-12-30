@@ -1,8 +1,8 @@
 {
   "name": "mint-threejs",
   "displayName": "Three.js Games and 3D Sites by Mint",
-  "version": "1.0.6",
-  "description": "Make your own 3D game and play it in the browser: racing, platformer, tower defense, shooter. Claude builds it with three.js and WebGL from a tested kit (light, controls, cameras, touch, sound) and a search over 700 free CC0 models, low-poly or realistic, that people made or scanned. Also for 3D websites and product viewers.",
+  "version": "1.2.0",
+  "description": "Make your own 3D game and play it in the browser: racing, platformer, tower defense, shooter. Claude builds it with three.js and WebGL from a tested kit (light, controls, cameras, touch, sound) and nearly 2,000 free CC0 models, low-poly or realistic, that people made or scanned, with characters that walk and fight. Also for 3D websites and product viewers.",
   "author": {
     "name": "FKR Inc",
     "url": "https://mint.gg"
@@ -26,5 +26,9 @@
     "unity",
     "godot"
   ],
-  "privacyPolicyUrl": "https://docs.mint.gg/privacy"
+  "documentationUrl": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-threejs#readme",
+  "supportUrl": "https://github.com/mintdotgg/mint-threejs-skills/issues",
+  "privacyPolicyUrl": "https://docs.mint.gg/privacy",
+  "termsOfServiceUrl": "https://docs.mint.gg/terms-of-service",
+  "classification": {"life_area": "games", "object_acted_on": ["code", "websites", "designs-media"], "work_department": "engineering"}
 }

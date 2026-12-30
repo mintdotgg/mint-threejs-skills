@@ -20,6 +20,8 @@ await Promise.all(models.map(async ({ file, slug, page, url }) => {
   if (await access(target).then(() => true, () => false)) return;
   let bytes = from ? await readFile(`${from}/glb/${slug}.glb`).catch(() => null) : null;
   if (!isModel(bytes)) bytes = await download(url);
+  // The everyday objects of the plugin's list have an address of their own.
+  if (!isModel(bytes)) bytes = await download(`https://mint.gg/paper-files/dec3512/${slug}.glb`);
   if (!isModel(bytes)) bytes = await download(`https://raw.githubusercontent.com/${COPY}/main/glb/${slug}.glb`);
   if (!isModel(bytes)) {
     failed += 1;
