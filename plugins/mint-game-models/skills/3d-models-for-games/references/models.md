@@ -731,7 +731,7 @@ yeti 1.663 1.6 1.673 2136 L e
 
 ## Low-poly objects that only this list has
 
-1274 everyday objects from the makers' own packs, all CC0. The sizes are our estimates. The number after the triangles is the pack (below). `moves`: it has motions, their names stand in its `.json`. Such figures are measured with their arms apart, so they are narrower when they stand or walk. `root=`: the name of its root node, where it is not simply the name without hyphens (`police-car`: `PoliceCar`). What follows are other words for the object. Picture of each: `https://mint.gg/paper-files/dec3512/<name>.webp`.
+1274 everyday objects from the makers' own packs, all CC0. The sizes are our estimates. The number after the triangles is the pack (below). `moves`: it has motions, their names stand in its `.json`. Such figures are measured with their arms apart, so they are narrower when they stand or walk. `root=`: the name of its root node, where it is not simply the name without hyphens (`police-car`: `PoliceCar`). What follows are other words for the object. Picture of each: `pictureUrl` in its `.json`.
 
 ```text
 active-wheelchair 1.053 0.9 1.077 696 13

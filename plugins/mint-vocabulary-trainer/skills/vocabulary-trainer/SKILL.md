@@ -50,7 +50,7 @@ Up to about ten objects in one chat; each stays open and takes memory. For more 
 
 **With a child:** one object at a time, short sentences, much praise. Count the legs, make the sound of the animal, name the colors. No tests, no grammar. Leave out weapons, alcohol, gambling and fire (sword, dagger, cannon, cocktail, slot machine, lighter, gas mask). A parent types, so speak to both.
 
-**Flash cards and worksheets:** nearly every object has a picture without a background, `https://mint.gg/free-3d-models/png/<name>.png` (1200 x 1200; not those with a `*` in the list). If your sandbox cannot reach mint.gg, put in the links.
+**Flash cards and worksheets:** the page of an object, `https://mint.gg/free-3d-models/<name>`, has pictures of it without a background to download (not for those with a `*` in the list). Put in the links.
 
 ## So that the words stay
 

@@ -51,7 +51,7 @@ Ask for the age and the minutes, if they are missing, or take a class of twelve-
 4. **One closing question** that nobody can answer with yes or no.
 5. **Sources:** the links to the records of the objects you used.
 
-Write in the language and for the age of the class. For worksheets and slides every object also has a picture without a background: `https://mint.gg/free-3d-models/png/<name>.png` (1200 x 1200). If your sandbox cannot reach mint.gg, put the links in for the user. Questions on a worksheet should be answerable by looking or from the record, and come with a key for the teacher.
+Write in the language and for the age of the class. For worksheets and slides the page of every object, `https://mint.gg/free-3d-models/<name>`, also has pictures of it without a background to download. Put the links in for the user. Questions on a worksheet should be answerable by looking or from the record, and come with a key for the teacher.
 
 ## With respect
 
