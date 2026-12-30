@@ -6,7 +6,7 @@ Save the copies in a folder `ModelFiles` beside `Content`, not in it.
 
 ## The user runs one script
 
-Write it to a file, for instance `Tools/place_models.py`, and tell the user: save the level, turn on Unreal's own Python for the editor (**Edit**, **Plugins**, **Python Editor Script Plugin**, once, then restart), then **Tools**, **Execute Python Script**. What it says stands in **Window**, **Output Log**.
+Write it to a file, for instance `Tools/place_models.py`, and tell the user: save the level, then **Tools**, **Execute Python Script**. What it says stands in **Window**, **Output Log**. If the menu has no such entry, Python scripting is switched off in this project. Then the user places the models by hand (below), or switches it on in the project's settings and starts the editor again.
 
 It can run again: it imports each file once, rebuilds the folder "MintModels" of the Outliner and leaves the rest alone; what was changed by hand inside it is lost then. It does not save the level: the user looks at it and then saves.
 
