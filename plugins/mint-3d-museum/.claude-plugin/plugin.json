@@ -10,5 +10,10 @@
   "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-3d-museum",
   "repository": "https://github.com/mintdotgg/mint-threejs-skills",
   "license": "MIT",
-  "keywords": ["museum", "dinosaurs", "fossils", "history", "science", "art", "education", "lesson-plans", "3d", "smithsonian-open-access"]
+  "keywords": ["museum", "dinosaurs", "fossils", "history", "science", "art", "education", "lesson-plans", "3d", "smithsonian-open-access"],
+  "documentationUrl": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-3d-museum#readme",
+  "supportUrl": "https://github.com/mintdotgg/mint-threejs-skills/issues",
+  "privacyPolicyUrl": "https://docs.mint.gg/privacy",
+  "termsOfServiceUrl": "https://docs.mint.gg/terms-of-service",
+  "classification": {"life_area": "learning", "subject": "history", "industry": "education", "object_acted_on": ["reference-docs", "courses-lessons"]}
 }

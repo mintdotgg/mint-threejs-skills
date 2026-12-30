@@ -10,5 +10,10 @@
   "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-game-models",
   "repository": "https://github.com/mintdotgg/mint-threejs-skills",
   "license": "MIT",
-  "keywords": ["3d-models", "game-assets", "roblox", "unity", "godot", "unreal-engine", "blender", "low-poly", "cc0", "glb"]
+  "keywords": ["3d-models", "game-assets", "roblox", "unity", "godot", "unreal-engine", "blender", "low-poly", "cc0", "glb"],
+  "documentationUrl": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-game-models#readme",
+  "supportUrl": "https://github.com/mintdotgg/mint-threejs-skills/issues",
+  "privacyPolicyUrl": "https://docs.mint.gg/privacy",
+  "termsOfServiceUrl": "https://docs.mint.gg/terms-of-service",
+  "classification": {"life_area": "games", "object_acted_on": ["designs-media", "files-documents"], "work_department": "design"}
 }

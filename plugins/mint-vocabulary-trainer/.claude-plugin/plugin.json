@@ -10,5 +10,10 @@
   "homepage": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-vocabulary-trainer",
   "repository": "https://github.com/mintdotgg/mint-threejs-skills",
   "license": "MIT",
-  "keywords": ["vocabulary", "language-learning", "learn-english", "learn-spanish", "flashcards", "education", "kids", "esl", "3d", "games"]
+  "keywords": ["vocabulary", "language-learning", "learn-english", "learn-spanish", "flashcards", "education", "kids", "esl", "3d", "games"],
+  "documentationUrl": "https://github.com/mintdotgg/mint-threejs-skills/tree/main/plugins/mint-vocabulary-trainer#readme",
+  "supportUrl": "https://github.com/mintdotgg/mint-threejs-skills/issues",
+  "privacyPolicyUrl": "https://docs.mint.gg/privacy",
+  "termsOfServiceUrl": "https://docs.mint.gg/terms-of-service",
+  "classification": {"life_area": "learning", "subject": "languages", "industry": "education", "object_acted_on": ["courses-lessons"]}
 }
