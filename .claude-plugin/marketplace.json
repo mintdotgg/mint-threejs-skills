@@ -66,7 +66,7 @@
     {
       "name": "mint-vocabulary-trainer",
       "source": "./plugins/mint-vocabulary-trainer",
-      "description": "Learn a language with things you can see and turn. Claude shows an apple, a hammer or a fox in 3D in the chat, teaches you its name in English, Spanish, French, German, Japanese or any other language, and asks you again later. Language learning in rounds of five words, with games, tests and corrections, for beginners, travelers, children and exams. 280 everyday objects, free, no account needed.",
+      "description": "Learn a language with things you can see and turn. Claude shows an apple, a hammer or a fox in 3D in the chat, teaches you its name in English, Spanish, French, German, Japanese or any other language, and asks you again later. Language learning in rounds of five words, with games, tests and corrections, for beginners, trips and exams, and for parents and teachers of young learners. 280 everyday objects, free, no account needed.",
       "version": "1.0.0",
       "author": {
         "name": "FKR Inc",

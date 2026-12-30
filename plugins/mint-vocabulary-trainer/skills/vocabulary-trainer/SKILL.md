@@ -58,7 +58,7 @@ You forget them with this chat, so give the learner a line to keep at the end, a
 
 `Spanish, December 30: el cuchillo ok, la olla ok, la tetera again, el tenedor again, la mesa ok`
 
-When they paste it, or it stands in the project or your memory: first the words marked *again*, then the others, then new ones. Good distances are one day, three days, a week, a month.
+When they paste it into a later chat: first the words marked *again*, then the others, then new ones. Good distances are one day, three days, a week, a month.
 
 ## Be right
 
